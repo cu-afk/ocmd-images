@@ -523,7 +523,7 @@ var NOTICES = [
   { until: '2026-11-08', tag: '준비', status: 'done', title: '결제 후 해야 하는 2가지', body: 'n-1108' }
 ];
   function noticeStatus(n){
-    if (n.until){ var e = kdate(n.until); e.setDate(e.getDate() + 1); if (new Date() >= e) return 'done'; }
+    if (n.until){ var e = new Date(n.until + 'T00:00:00+09:00'); e.setDate(e.getDate() + 1); if (new Date() >= e) return 'done'; }
     return n.status;
   }
 
