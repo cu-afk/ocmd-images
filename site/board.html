@@ -93,6 +93,13 @@
   .nt .tg.lec{background:var(--lav);color:var(--lav-ink)}
   .due{font-weight:700;color:var(--pink-ink)}
   .nt{scroll-margin-top:90px}
+  .imgset{margin:12px 0 18px}
+  .imgset>summary{cursor:pointer;list-style:none;text-align:center;font-size:14px;font-weight:700;color:var(--ink-2);background:#efede9;border-radius:12px;padding:11px 14px}
+  .imgset>summary::-webkit-details-marker{display:none}
+  .imgset>summary::after{content:" ▾"}
+  .imgset[open]>summary::after{content:" ▴"}
+  .imgset .imgs{display:grid;gap:10px;margin-top:12px}
+  .imgset img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
   .cplink{display:block;margin:16px auto 0;font:inherit;font-size:13px;font-weight:700;color:var(--ink-2);background:#efede9;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
   .mk{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;color:var(--pink-ink);background:var(--pink);border-radius:5px;padding:0 6px;vertical-align:2px}
   .nb{border-top:1px solid var(--line);padding:14px 16px 16px;font-size:15px;line-height:1.7}
@@ -356,6 +363,17 @@
 <!-- 즉문즉답 Q&A 세션 (11/17) -->
 <template id="n-1201">
   <p>오프닝 컨퍼런스를 함께 마치고 맞는 첫 주예요. 이번 주에 챙겨 주셨으면 하는 일과 알아 두시면 좋은 이야기를 한곳에 모아 두었어요. 마감이 있는 것부터 먼저 확인해 주세요.</p>
+  <details class="imgset">
+    <summary>🖼️ 이미지로 한눈에 보기 (5장)</summary>
+    <div class="imgs">
+      <img src="/notice/1201-0.png" alt="12월 1주차 공지 이미지 1" loading="lazy">
+      <img src="/notice/1201-1.png" alt="12월 1주차 공지 이미지 2" loading="lazy">
+      <img src="/notice/1201-2.png" alt="12월 1주차 공지 이미지 3" loading="lazy">
+      <img src="/notice/1201-3.png" alt="12월 1주차 공지 이미지 4" loading="lazy">
+      <img src="/notice/1201-4.png" alt="12월 1주차 공지 이미지 5" loading="lazy">
+    </div>
+    <p class="ns">※ 이미지 속 링크는 눌리지 않아요. 다시보기·설문·이벤트·CC방·카페 링크는 아래 글의 버튼을 눌러 주세요.</p>
+  </details>
 
   <p class="nh">1. 오프닝 컨퍼런스와 AI 특강 다시보기가 올라왔어요</p>
   <p>놓친 이야기가 있거나 다시 듣고 싶은 부분이 있다면 프클 3기 온라인 강의실에서 다시 보실 수 있어요. 영상은 1부와 2부로 나눠서 올려 두었어요.</p>
