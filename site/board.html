@@ -284,6 +284,33 @@
   </div>
 </footer>
 
+<!-- 1주차 숙제 · 은환매직 안내 (12/4) -->
+<template id="n-1204">
+  <p>프리미엄 클래스 3기에서 제출하실 건 <b>매주 은환매직 1편</b>, 이거 하나예요. 그 밖의 노트나 문서는 내지 않으셔도 돼요. 그 시간에 콘텐츠를 하나 더 기획하고 올려 주세요.</p>
+  <div class="dates">
+    <div><b>무엇을</b><span>한 주를 돌아보는 글(은환매직) 1편</span></div>
+    <div><b>어디에</b><span>네이버 카페 ‘오! 목표 달성 했어!’</span></div>
+    <div><b>언제</b><span>주말 동안, 늦어도 월요일까지</span></div>
+  </div>
+
+  <p class="nh">이번 주(1주차) 할 일</p>
+  <p>먼저 숙제 페이지를 따라 본강의 숙제를 해 주세요. 숙제는 따로 제출하지 않아요. 몇 번까지 했는지만 은환매직에 적어 주시면 돼요.</p>
+  <a class="nbtn" href="https://go.ocmd.link/261201_hw" target="_blank" rel="noopener">📝 1주차 숙제 페이지 열기 ↗</a>
+  <p>그리고 이번 주를 돌아보는 은환매직 1편을 카페에 올려 주세요.</p>
+  <div class="dates"><div style="grid-template-columns:1fr"><span>은환매직 1편 마감 · 12/7(월)까지</span></div></div>
+  <a class="nbtn line" href="https://cafe.naver.com/dragonbool" target="_blank" rel="noopener">☕ 카페에 은환매직 올리러 가기 ↗</a>
+
+  <p class="nh">★ 은환매직에 넣을 네 가지</p>
+  <ol>
+    <li>본강의 숙제를 몇 번까지 했는지 <span>(예: 4번까지 했어요)</span></li>
+    <li>이번 주 처음 시도한 것 하나와, 해 보니 어땠는지</li>
+    <li>올린 콘텐츠 한 편과 받은 반응 <span>(없으면 “처음 올려 봤다”)</span></li>
+    <li>다음 주에 해 볼 것 하나</li>
+  </ol>
+  <p>잘 쓴 글보다 솔직한 기록이 좋아요. 100일 뒤에는 각자 시작한 자리에서 얼마나 움직였는지를 은환매직 기록으로 함께 돌아봐요.</p>
+  <p class="ns">※ 하다가 막히면 조 단톡방에 편하게 이야기해 주세요.</p>
+</template>
+
 <!-- 필독 공지 본문 (11/12) -->
 <template id="n-1112">
   <p>팬딩 가입과 시작 설문지는 대부분 마무리해 주셨어요. 이제 11/28 킥오프 전까지는 아래 내용만 챙겨 주시면 돼요.</p>
@@ -546,6 +573,7 @@
 <script>
 var NOTICES = [
   /* until: 마감일. 마감일 다음 날이 되면 자동으로 '지난 공지'로 옮겨져요. 마감일이 없으면 status로 정해요. */
+  { date: '2026-12-04', until: '2026-12-07', tag: '숙제', must: true, status: 'open', title: '1주차 숙제 · 은환매직 1편 올리는 방법', body: 'n-1204' },
   { date: '2026-11-30', until: '2026-12-06', tag: '안내', must: true, status: 'open', title: '12월 1주차 공지 · 수업 링크, 다시보기, 설문·이벤트, CC방 안내', body: 'n-1201' },
   { date: '2026-11-26', tag: '다시보기', must: true, status: 'done', title: '11/26 AI 특강 보는 방법 (11/27 오전 11시 업로드)', body: 'n-1126' },
   { date: '2026-11-24', until: '2026-11-26', tag: '준비', must: true, status: 'done', title: 'AI 특강 전까지 AI 도구 4가지 설치해 주세요', body: 'n-install' },
@@ -630,7 +658,7 @@ var EVENTS = [
   function kdate(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
   var today = new Date(); today.setHours(0,0,0,0);
   var nList = document.getElementById('notice-list');
-  var tagClass = function(t){ return ({ '필독':'must', '강의':'lec', '정보':'info', '다시보기':'rp', '설문':'sv', '이벤트':'evt', '준비':'prep' })[t] || ''; };
+  var tagClass = function(t){ return ({ '필독':'must', '강의':'lec', '정보':'info', '다시보기':'rp', '설문':'sv', '이벤트':'evt', '준비':'prep', '숙제':'evt' })[t] || ''; };
   var mustMark = function(n){ return n.must && noticeStatus(n) === 'open' ? '<span class="mk">필독</span>' : ''; };
   function renderNotices(status){
     var rows = NOTICES.filter(function(n){ return noticeStatus(n) === status; })
