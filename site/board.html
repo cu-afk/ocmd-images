@@ -41,6 +41,7 @@
   .next .t{font-size:20px;font-weight:800;line-height:1.4;margin:4px 0 2px}
   .next .m{font-size:14px;color:#4a4580}
   .next .nx-btn{display:inline-block;margin-top:12px;background:#3f3896;color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:8px 16px;text-decoration:none}
+  .next .l.l2{margin-top:18px;padding-top:14px;border-top:1px solid rgba(63,56,150,.18)}
   .next .wk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
   .next .wk li{background:rgba(255,255,255,.55);border-radius:14px;padding:12px 14px}
   .next .wk li.today{background:#fff;box-shadow:0 0 0 2px #3f3896 inset}
@@ -715,26 +716,32 @@ var EVENTS = [
   document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click', function(){ showMonth(b.dataset.m); }); });
   var cm = String(today.getMonth()+1);
   showMonth(['11','12','1','2'].indexOf(cm) > -1 && today >= kdate('2026-11-01') ? cm : '11');
-  /* 맨 위 카드: 이번 주(월~일) 일정을 모두 보여 주고, 이번 주 일정이 없으면 다음 일정 하나를 보여 줘요 */
+  /* 맨 위 카드: 이번 주(월~일) 일정 아래에 다음 주(월~일) 일정도 함께 보여 줘요. 두 주 모두 일정이 없으면 다음 일정 하나를 보여 줘요 */
   var nx = document.getElementById('next');
   var wkStart = new Date(today); wkStart.setDate(today.getDate() - ((today.getDay() + 6) % 7));
   var wkEnd = new Date(wkStart); wkEnd.setDate(wkStart.getDate() + 6);
+  var nwStart = new Date(wkStart); nwStart.setDate(wkStart.getDate() + 7);
+  var nwEnd = new Date(wkStart); nwEnd.setDate(wkStart.getDate() + 13);
   var md = function(d){ return (d.getMonth()+1) + '/' + d.getDate() + ' (' + DOW[d.getDay()] + ')'; };
-  var weekEv = EVENTS.filter(function(e){ var s = kdate(e.d), l = kdate(e.end || e.d); return l >= wkStart && s <= wkEnd; })
-    .sort(function(a,b){ return a.d.localeCompare(b.d); });
+  var inRange = function(from, to){ return EVENTS.filter(function(e){ var s = kdate(e.d), l = kdate(e.end || e.d); return l >= from && s <= to; })
+    .sort(function(a,b){ return a.d.localeCompare(b.d); }); };
+  var weekEv = inRange(wkStart, wkEnd), nextWeekEv = inRange(nwStart, nwEnd);
   var upcoming = EVENTS.filter(function(e){ return kdate(e.end || e.d) >= today; })
     .sort(function(a,b){ return a.d.localeCompare(b.d); })[0];
   var evBtn = function(e){ return e.url ? '<a class="nx-btn" href="' + e.url + '" target="_blank" rel="noopener">' + esc(e.cta || '바로가기') + ' ↗</a>' : ''; };
-  if (weekEv.length){
-    nx.innerHTML = '<div class="l">이번 주 일정 · ' + md(wkStart) + ' ~ ' + md(wkEnd) + '</div><ul class="wk">' +
-      weekEv.map(function(e){
-        var ed = kdate(e.d), last = kdate(e.end || e.d);
-        var diff = Math.round((ed - today) / 86400000);
-        var past = last < today;
-        var badge = past ? '<span class="dd done">완료</span>' : (diff <= 0 ? '<span class="dd">오늘</span>' : '<span class="dd soft">D-' + diff + '</span>');
-        return '<li class="' + (past ? 'past' : '') + (diff === 0 ? ' today' : '') + '"><div class="wd">' + md(ed) + badge + '</div>' +
-          '<div class="t">' + esc(e.title) + '</div><div class="m">' + esc(e.meta || '') + '</div>' + (past ? '' : evBtn(e)) + '</li>';
-      }).join('') + '</ul>';
+  var evItem = function(e){
+    var ed = kdate(e.d), last = kdate(e.end || e.d);
+    var diff = Math.round((ed - today) / 86400000);
+    var past = last < today;
+    var badge = past ? '<span class="dd done">완료</span>' : (diff <= 0 ? '<span class="dd">오늘</span>' : '<span class="dd soft">D-' + diff + '</span>');
+    return '<li class="' + (past ? 'past' : '') + (diff === 0 ? ' today' : '') + '"><div class="wd">' + md(ed) + badge + '</div>' +
+      '<div class="t">' + esc(e.title) + '</div><div class="m">' + esc(e.meta || '') + '</div>' + (past ? '' : evBtn(e)) + '</li>';
+  };
+  if (weekEv.length || nextWeekEv.length){
+    var html = '';
+    if (weekEv.length) html += '<div class="l">이번 주 일정 · ' + md(wkStart) + ' ~ ' + md(wkEnd) + '</div><ul class="wk">' + weekEv.map(evItem).join('') + '</ul>';
+    if (nextWeekEv.length) html += '<div class="l' + (weekEv.length ? ' l2' : '') + '">다음 주 일정 · ' + md(nwStart) + ' ~ ' + md(nwEnd) + '</div><ul class="wk">' + nextWeekEv.map(evItem).join('') + '</ul>';
+    nx.innerHTML = html;
     nx.hidden = false;
   } else if (upcoming){
     var ud = kdate(upcoming.d);
