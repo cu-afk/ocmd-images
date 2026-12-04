@@ -117,6 +117,13 @@
   .live p{color:#d4d3dc;font-size:15px}
   .live .path{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;font-size:14.5px;font-weight:600;color:#fff;margin:4px 0 8px}
   .live .fine{color:#a9a9b2;margin:0}
+  .live.light{background:var(--soft);color:var(--ink);border:1.5px solid var(--brand-ink)}
+  .live.light .live-k{display:inline-block;color:#fff;background:var(--brand-ink);border-radius:999px;padding:3px 12px;font-size:13px}
+  .live.light h3{color:var(--ink)}
+  .live.light p{color:var(--ink-2)}
+  .live.light .btn.dark{background:var(--brand-ink);color:#fff;margin:10px 0 0}
+  .live.light .btn.dark + .btn.dark{margin-top:8px}
+  .live.light .fine{color:var(--ink-2);margin-top:10px}
   .todo-list{padding:2px 16px;margin-top:14px}
   .trow{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
   .todo-list .trow:first-child,.todo-list .trow[hidden]+.trow{border-top:0}
@@ -352,7 +359,7 @@
 
 <section class="pane" id="todo" data-pane="todo">
   <div class="wrap">
-    <div class="live" data-from="2026-12-04T00:00:00+09:00" data-until="2026-12-11T00:00:00+09:00">
+    <div class="live light" data-from="2026-12-04T00:00:00+09:00" data-until="2026-12-11T00:00:00+09:00">
       <p class="live-k">📘 12월 2주차 수업 · 12/8(화) · 12/10(목) 밤 9시</p>
       <h3>본강의 챕터 2와 목요일 특강,<br>여기서 바로 들어오세요</h3>
       <p>화요일 본강의에서는 은환쌤과 함께 내 수익 모델을 기획하고 타깃을 정의해요. 이어서 목요일 특강의 주제는 ‘잘 버는 선배들의 공통점 Case Study’예요. 두 수업 모두 밤 9시에 시작하니, 시간이 되면 아래 버튼으로 바로 들어와 주세요.</p>
