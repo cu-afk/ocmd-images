@@ -19,8 +19,8 @@ var EVENTS = [
   { d: '2026-11-28', type: 'p', star: true, title: '3기 오프라인 킥오프', meta: '스카이아트홀 · 오후 1시~5시 (12시부터 입장)' },
   { d: '2026-12-01', type: 'p', star: true, title: '본강의 1 — 수익화 목표 설정 & 오리지널 코드 진단', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7685/', cta: '챕터 1 강의실 가기' },
   { d: '2026-12-03', type: 'f', title: '특강', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7715/', cta: '12/3 특강 들어가기' },
-  { d: '2026-12-08', type: 'p', title: '본강의 2 — 수익 모델 & 내 타깃 정의', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7686/', cta: '챕터 2 강의실 가기' },
-  { d: '2026-12-10', type: 'f', title: '특강 — 잘 버는 선배들의 공통점 Case Study', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7728/', cta: '12/10 특강 들어가기' },
+  { d: '2026-12-08', type: 'p', title: '본강의 2 — 수익 모델 & 내 타깃 정의', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7686/', cta: '챕터 2 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/4c35txe' } },
+  { d: '2026-12-10', type: 'f', title: '특강 — 잘 버는 선배들의 공통점 Case Study', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7728/', cta: '12/10 특강 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/iyso7zn' } },
   { d: '2026-12-15', type: 'p', title: '본강의 3 — 타깃 & 콘텐츠 전략 설계', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7687/', cta: '챕터 3 강의실 가기' },
   { d: '2026-12-17', type: 'f', title: '멘탈강의 1회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7730/', cta: '12/17 특강 들어가기' },
   { d: '2026-12-22', type: 'p', title: '본강의 4 — 시장 트렌드 & 경쟁사 분석', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7688/', cta: '챕터 4 강의실 가기' },
@@ -41,7 +41,8 @@ var EVENTS = [
 ];
 
 /* 질문함(슬라이도) 마감: 수업 이틀 전 밤 12시 (본강의 화 → 일요일, 팬딩 특강 목 → 화요일).
-   다른 날로 바꾸려면 그 일정에 ask: { until: 'YYYY-MM-DD' }, 질문함이 없으면 noAsk: true 를 넣어요. */
+   다른 날로 바꾸려면 그 일정에 ask: { until: 'YYYY-MM-DD' }, 질문함이 없으면 noAsk: true 를 넣어요.
+   슬라이도 링크는 ask: { url: '...' } 로 넣으면 '질문 남기기' 버튼이 생겨요. 링크가 없으면 마감일만 보여요. */
 function askDeadline(e){
   if (e.noAsk || !(e.type === 'p' || e.type === 'f') || !/밤 9시/.test(e.meta || '')) return null;
   var src = (e.ask && e.ask.until) || e.d, p = src.split('-');
@@ -52,7 +53,7 @@ function askDeadline(e){
 function askLine(e, today){
   var d = askDeadline(e); if (!d) return '';
   var W = ['일','월','화','수','목','금','토'], t = (d.getMonth() + 1) + '/' + d.getDate() + '(' + W[d.getDay()] + ')';
-  if (today > d) return '<div class="askl closed"><span>❓ 질문 마감 ' + t + '</span><em>마감됨</em></div>';
-  var label = +today === +d ? '❓ 오늘 자정 질문 마감' : '❓ 질문 마감 ' + t + ' 자정';
-  return '<div class="askl"><span>' + label + '</span>' + (e.url ? '<a href="' + e.url + '" target="_blank" rel="noopener">질문하기 ↗</a>' : '') + '</div>';
+  if (today > d) return '<div class="askl closed"><span>질문 마감 ' + t + '</span><em>마감됨</em></div>';
+  var label = +today === +d ? '오늘 자정 질문 마감' : '질문 마감 ' + t + ' 자정';
+  return '<div class="askl"><span>' + label + '</span>' + (e.ask && e.ask.url ? '<a href="' + e.ask.url + '" target="_blank" rel="noopener">질문 남기기 ↗</a>' : '') + '</div>';
 }
