@@ -131,6 +131,7 @@
   .wkc .askl{margin-top:10px;background:var(--soft);border-radius:10px;padding:7px 8px 7px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
   .wkc .askl span{font-size:13.5px;font-weight:700;color:#3f3896;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .wkc .askl a{flex:none;font-size:13px;font-weight:700;color:#3f3896;text-decoration:none;border:1.5px solid #3f3896;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .wkc .askl.soon span{color:#55555d;font-weight:600}
   .wkc .askl.closed{background:#ecebf0}
   .wkc .askl.closed span{color:#77767f}
   .wkc .askl.closed em{flex:none;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#a5a4ad;border-radius:999px;padding:2px 9px;margin-right:2px}
@@ -719,7 +720,7 @@
   function kd(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
   function md(d){ return (d.getMonth()+1) + '/' + d.getDate() + '(' + DOW[d.getDay()] + ')'; }
   function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  var today = new Date(); today.setHours(0,0,0,0);
+  var today = (typeof kstToday === 'function') ? kstToday() : (function(){ var d = new Date(); d.setHours(0,0,0,0); return d; })();
   var mon = new Date(today); mon.setDate(today.getDate() - ((today.getDay() + 6) % 7));
   function classes(from, to){ return EVENTS.filter(function(e){ var d = kd(e.d); return (e.type === 'p' || e.type === 'f') && /밤 9시/.test(e.meta || '') && d >= from && d <= to; }).sort(function(a,b){ return a.d.localeCompare(b.d); }); }
   var sun = new Date(mon); sun.setDate(mon.getDate() + 6);
@@ -831,7 +832,7 @@
     panels.forEach(function(p){ p.classList.toggle('on', p.dataset.m === m); });
   }
   segs.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.m); }); });
-  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var today = (typeof kstToday === 'function') ? kstToday() : new Date(now.getFullYear(), now.getMonth(), now.getDate());
   panels.forEach(function(p){ var m = +p.dataset.m; p.querySelectorAll('.ev').forEach(function(ev){ var d = new Date(m >= 11 ? 2026 : 2027, m - 1, +ev.querySelector('.d b').textContent); if (d < today) ev.classList.add('past'); }); });
   document.querySelectorAll('.panel .card').forEach(function(card){
     var past = card.querySelectorAll(':scope > .ev.past');

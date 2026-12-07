@@ -50,10 +50,26 @@ function askDeadline(e){
   if (!(e.ask && e.ask.until)) d.setDate(d.getDate() - 2);
   return d;
 }
+function askOpen(e){
+  /* 질문함 오픈: 수업 주의 직전 금요일 오후 2시. 다른 시각이면 ask: { open: 'YYYY-MM-DDTHH:MM' } */
+  if (e.ask && e.ask.open) return new Date(e.ask.open + ':00+09:00');
+  var p = e.d.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) - 3);
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 5, 0)); /* 한국 시간 오후 2시 */
+}
 function askLine(e, today){
   var d = askDeadline(e); if (!d) return '';
-  var W = ['일','월','화','수','목','금','토'], t = (d.getMonth() + 1) + '/' + d.getDate() + '(' + W[d.getDay()] + ')';
+  var W = ['일','월','화','수','목','금','토'];
+  function md(x){ return (x.getMonth() + 1) + '/' + x.getDate() + '(' + W[x.getDay()] + ')'; }
   if (today > d) return '<div class="askl closed"><span>질문함이 마감되었습니다.</span></div>';
-  var label = +today === +d ? '오늘 자정 질문 마감' : '질문 마감 ' + t + ' 자정';
+  var o = askOpen(e);
+  if (new Date() < o){
+    var k = new Date(o.getTime() + 9 * 3600000), h = k.getUTCHours(), od = (k.getUTCMonth() + 1) + '/' + k.getUTCDate() + '(' + W[k.getUTCDay()] + ')';
+    return '<div class="askl soon"><span>질문함 오픈 ' + od + ' ' + (h < 12 ? '오전 ' : '오후 ') + ((h + 11) % 12 + 1) + '시</span></div>';
+  }
+  var label = +today === +d ? '오늘 자정 질문 마감' : '질문 마감 ' + md(d) + ' 자정';
   return '<div class="askl"><span>' + label + '</span>' + (e.ask && e.ask.url ? '<a href="' + e.ask.url + '" target="_blank" rel="noopener">질문 남기기 ↗</a>' : '') + '</div>';
 }
+
+/* 오늘 날짜를 한국 시간 기준으로 (해외에서 열어도 일정·마감이 한국 날짜에 맞게) */
+function kstToday(){ var k = new Date(Date.now() + 9 * 3600000); return new Date(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()); }
