@@ -39,3 +39,20 @@ var EVENTS = [
   { d: '2027-02-25', type: 'f', title: '2월 수강생 합동라이브', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7769/', cta: '합동라이브 들어가기' },
   { d: '2027-02-27', type: 'p', star: true, title: '100일 종강 기념 오프라인 모임', meta: '장소와 시간은 추후 안내' }
 ];
+
+/* 질문함(슬라이도) 마감: 수업 이틀 전 밤 12시 (본강의 화 → 일요일, 팬딩 특강 목 → 화요일).
+   다른 날로 바꾸려면 그 일정에 ask: { until: 'YYYY-MM-DD' }, 질문함이 없으면 noAsk: true 를 넣어요. */
+function askDeadline(e){
+  if (e.noAsk || !(e.type === 'p' || e.type === 'f') || !/밤 9시/.test(e.meta || '')) return null;
+  var src = (e.ask && e.ask.until) || e.d, p = src.split('-');
+  var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  if (!(e.ask && e.ask.until)) d.setDate(d.getDate() - 2);
+  return d;
+}
+function askLine(e, today){
+  var d = askDeadline(e); if (!d) return '';
+  var W = ['일','월','화','수','목','금','토'], t = (d.getMonth() + 1) + '/' + d.getDate() + '(' + W[d.getDay()] + ')';
+  if (today > d) return '<div class="askl closed"><span>❓ 질문 마감 ' + t + '</span><em>마감됨</em></div>';
+  var label = +today === +d ? '❓ 오늘 자정 질문 마감' : '❓ 질문 마감 ' + t + ' 자정';
+  return '<div class="askl"><span>' + label + '</span>' + (e.url ? '<a href="' + e.url + '" target="_blank" rel="noopener">질문하기 ↗</a>' : '') + '</div>';
+}

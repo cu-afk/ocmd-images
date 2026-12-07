@@ -128,6 +128,12 @@
   .live.light p{color:var(--ink-2)}
   .live.light .btn.dark{background:var(--brand-ink);color:#fff;margin:10px 0 0}
   .live.light .btn.dark + .btn.dark{margin-top:8px}
+  .wkc .askl{margin-top:10px;background:var(--soft);border-radius:10px;padding:7px 8px 7px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .wkc .askl span{font-size:13.5px;font-weight:700;color:#3f3896;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wkc .askl a{flex:none;font-size:13px;font-weight:700;color:#3f3896;text-decoration:none;border:1.5px solid #3f3896;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .wkc .askl.closed{background:#ecebf0}
+  .wkc .askl.closed span{color:#8c8c94;text-decoration:line-through}
+  .wkc .askl.closed em{flex:none;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#a5a4ad;border-radius:999px;padding:2px 9px;margin-right:2px}
   .wkc{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
   .wkc li{background:#fff;border-radius:14px;padding:14px 16px}
   .wkc .wd{font-size:13px;font-weight:800;color:var(--brand-ink)}
@@ -643,28 +649,28 @@
       <div class="panel" data-m="12"><div class="card">
         <div class="ev star"><div class="d"><b>1</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>1회 · 수익화 목표 설정 &amp; 오리지널 코드 진단</div><div class="meta">온라인 · 밤 9시</div></div></div>
         <div class="ev"><div class="d"><b>3</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>특강</div><div class="meta">밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>8</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>2회 · 수익 모델 &amp; 내 타깃 정의</div><div class="meta">온라인 · 밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>10</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>잘 버는 선배들의 공통점 Case Study</div><div class="meta">밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>15</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>3회 · 타깃 &amp; 콘텐츠 전략 설계</div><div class="meta">온라인 · 밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>17</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>멘탈강의 1회차</div><div class="meta">밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>22</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>4회 · 시장 트렌드 &amp; 경쟁사 분석</div><div class="meta">온라인 · 밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>29</b><small>화</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>12월 수강생 합동라이브</div><div class="meta">밤 9시</div></div></div>
+        <div class="ev"><div class="d"><b>8</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>2회 · 수익 모델 &amp; 내 타깃 정의</div><div class="meta">온라인 · 밤 9시 · 질문 마감 12/6(일)</div></div></div>
+        <div class="ev"><div class="d"><b>10</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>잘 버는 선배들의 공통점 Case Study</div><div class="meta">밤 9시 · 질문 마감 12/8(화)</div></div></div>
+        <div class="ev"><div class="d"><b>15</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>3회 · 타깃 &amp; 콘텐츠 전략 설계</div><div class="meta">온라인 · 밤 9시 · 질문 마감 12/13(일)</div></div></div>
+        <div class="ev"><div class="d"><b>17</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>멘탈강의 1회차</div><div class="meta">밤 9시 · 질문 마감 12/15(화)</div></div></div>
+        <div class="ev"><div class="d"><b>22</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>4회 · 시장 트렌드 &amp; 경쟁사 분석</div><div class="meta">온라인 · 밤 9시 · 질문 마감 12/20(일)</div></div></div>
+        <div class="ev"><div class="d"><b>29</b><small>화</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>12월 수강생 합동라이브</div><div class="meta">밤 9시 · 질문 마감 12/27(일)</div></div></div>
       </div></div>
       <div class="panel" data-m="1"><div class="card">
-        <div class="ev"><div class="d"><b>5</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>5회 · 전환 구조 설계 (지갑 여는 구조)</div><div class="meta">온라인 · 밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>7</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>특강</div><div class="meta">밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>12</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>6회 · 고객 경험 설계</div><div class="meta">온라인 · 밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>14</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>멘탈강의 2회차</div><div class="meta">밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>19</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>7회 · AI 활용, 콘텐츠 피드백</div><div class="meta">온라인 · 밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>21</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>특강</div><div class="meta">밤 9시</div></div></div>
-        <div class="ev star"><div class="d"><b>26</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>8회 · 브랜딩, Q&amp;A</div><div class="meta">온라인 · 밤 9시 · 마지막 본강의</div></div></div>
-        <div class="ev"><div class="d"><b>28</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>1월 수강생 합동라이브</div><div class="meta">밤 9시</div></div></div>
+        <div class="ev"><div class="d"><b>5</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>5회 · 전환 구조 설계 (지갑 여는 구조)</div><div class="meta">온라인 · 밤 9시 · 질문 마감 1/3(일)</div></div></div>
+        <div class="ev"><div class="d"><b>7</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>특강</div><div class="meta">밤 9시 · 질문 마감 1/5(화)</div></div></div>
+        <div class="ev"><div class="d"><b>12</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>6회 · 고객 경험 설계</div><div class="meta">온라인 · 밤 9시 · 질문 마감 1/10(일)</div></div></div>
+        <div class="ev"><div class="d"><b>14</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>멘탈강의 2회차</div><div class="meta">밤 9시 · 질문 마감 1/12(화)</div></div></div>
+        <div class="ev"><div class="d"><b>19</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>7회 · AI 활용, 콘텐츠 피드백</div><div class="meta">온라인 · 밤 9시 · 질문 마감 1/17(일)</div></div></div>
+        <div class="ev"><div class="d"><b>21</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>특강</div><div class="meta">밤 9시 · 질문 마감 1/19(화)</div></div></div>
+        <div class="ev star"><div class="d"><b>26</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>8회 · 브랜딩, Q&amp;A</div><div class="meta">온라인 · 밤 9시 · 질문 마감 1/24(일) · 마지막 본강의</div></div></div>
+        <div class="ev"><div class="d"><b>28</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>1월 수강생 합동라이브</div><div class="meta">밤 9시 · 질문 마감 1/26(화)</div></div></div>
       </div></div>
       <div class="panel" data-m="2"><div class="card">
-        <div class="ev"><div class="d"><b>4</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>3기 Wrap Up 1회차</div><div class="meta">밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>11</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>3기 Wrap Up 2회차</div><div class="meta">밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>18</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>3기 Wrap Up 3회차</div><div class="meta">밤 9시</div></div></div>
-        <div class="ev"><div class="d"><b>25</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>2월 수강생 합동라이브</div><div class="meta">밤 9시</div></div></div>
+        <div class="ev"><div class="d"><b>4</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>3기 Wrap Up 1회차</div><div class="meta">밤 9시 · 질문 마감 2/2(화)</div></div></div>
+        <div class="ev"><div class="d"><b>11</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>3기 Wrap Up 2회차</div><div class="meta">밤 9시 · 질문 마감 2/9(화)</div></div></div>
+        <div class="ev"><div class="d"><b>18</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>3기 Wrap Up 3회차</div><div class="meta">밤 9시 · 질문 마감 2/16(화)</div></div></div>
+        <div class="ev"><div class="d"><b>25</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>2월 수강생 합동라이브</div><div class="meta">밤 9시 · 질문 마감 2/23(화)</div></div></div>
         <div class="ev star"><div class="d"><b>27</b><small>토</small></div><div><div class="ttl"><span class="chip p">오프라인</span>100일 종강 모임</div><div class="meta">장소와 시간은 추후 안내</div></div></div>
       </div></div>
       <p class="sm" style="margin-top:8px">운영상의 이유로 일정은 바뀔 수 있어요. 바뀌면 그때그때 안내해 드릴게요.</p>
@@ -733,7 +739,7 @@
       var badge = diff === 0 ? '<span class="dd now">오늘</span>' : '<span class="dd">D-' + diff + '</span>';
       var title = e.title.replace(/^본강의 (\d) — /, '본강의 챕터 $1 · ');
       return '<li><div class="wd">' + md(d) + ' 밤 9시' + badge + '</div><b>' + esc(title) + '</b>' +
-        (e.url ? '<a class="btn dark" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.cta || '강의실 가기') + ' ↗</a>' : '<small>강의실 링크는 곧 열려요</small>') + '</li>';
+        (e.url ? '<a class="btn dark" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.cta || '강의실 가기') + ' ↗</a>' : '<small>강의실 링크는 곧 열려요</small>') + askLine(e, today) + '</li>';
     }).join('') + '</ul>' +
     '<p class="fine">※ 링크가 열리지 않으면 팬딩앱 → 마이 → 온라인강의 → 프클 3기에서 찾아 주세요.</p>';
   card.hidden = false;
