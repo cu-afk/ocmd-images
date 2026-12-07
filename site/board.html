@@ -48,6 +48,16 @@
   .next .askl.closed{background:#ecebf0}
   .next .askl.closed span{color:#77767f}
   .next .askl.closed em{flex:none;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#a5a4ad;border-radius:999px;padding:2px 9px;margin-right:2px}
+  .next.sm{background:#fff;border:1.5px solid #3f3896;padding:16px 16px 4px}
+  .next.sm .l{font-size:15px;font-weight:800;color:#3f3896;margin:0 2px 4px}
+  .sm-row{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:10px;padding:13px 2px;border-top:1px solid #efedf5}
+  .sm-row:nth-child(2){border-top:0}
+  .sm-d{font-size:15px;font-weight:800;color:#17171a;white-space:nowrap}
+  .sm-d small{font-size:12.5px;font-weight:600;color:#86868f;margin-left:3px}
+  .sm-row.today .sm-d{color:#c2343f}
+  .sm-t{font-size:16px;font-weight:700;color:#17171a;min-width:0}
+  .sm-t small{font-size:13px;font-weight:500;color:#86868f;margin-left:6px;white-space:nowrap}
+  .sm-row a{font-size:14px;font-weight:700;color:#fff;background:#3f3896;text-decoration:none;border-radius:999px;padding:6px 14px;white-space:nowrap}
   .next .wk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
   .next .wk li{background:rgba(255,255,255,.55);border-radius:14px;padding:12px 14px}
   .next .wk li.today{background:#fff;box-shadow:0 0 0 2px #3f3896 inset}
@@ -771,16 +781,34 @@ var INFO = [
   var upcoming = EVENTS.filter(function(e){ return kdate(e.end || e.d) >= today; })
     .sort(function(a,b){ return a.d.localeCompare(b.d); })[0];
   var evBtn = function(e){ return e.url ? '<a class="nx-btn" href="' + e.url + '" target="_blank" rel="noopener">' + esc(e.cta || '바로가기') + ' ↗</a>' : ''; };
-  if (weekEv.length){
-    nx.innerHTML = '<div class="l">이번 주 일정 · ' + md(wkStart) + ' ~ ' + md(wkEnd) + '</div><ul class="wk">' +
-      weekEv.map(function(e){
-        var ed = kdate(e.d), last = kdate(e.end || e.d);
-        var diff = Math.round((ed - today) / 86400000);
-        var past = last < today;
-        var badge = past ? '<span class="dd done">완료</span>' : (diff <= 0 ? '<span class="dd">오늘</span>' : '<span class="dd soft">D-' + diff + '</span>');
-        return '<li class="' + (past ? 'past' : '') + (diff === 0 ? ' today' : '') + '"><div class="wd">' + md(ed) + badge + '</div>' +
-          '<div class="t">' + esc(e.title) + '</div><div class="m">' + esc(e.meta || '') + '</div>' + (past ? '' : evBtn(e) + askLine(e, today)) + '</li>';
-      }).join('') + '</ul>';
+  var shortName = function(e){
+    if (e.short) return e.short;
+    var m = e.title.match(/^본강의 (\d)/); if (m) return '챕터 ' + m[1] + ' 수업';
+    if (/합동라이브/.test(e.title)) return '합동라이브';
+    if (/멘탈강의/.test(e.title)) return e.title.replace(/.*(멘탈강의 \d회차).*/, '$1');
+    if (/Wrap Up/.test(e.title)) return e.title.replace(/.*(Wrap Up \d회차).*/, '$1');
+    if (e.type === 'f') return '팬딩 특강';
+    return e.title;
+  };
+  var timeOf = function(e){ var m = (e.meta || '').match(/(밤 \d+시|오후 \d+시|오전 \d+시|밤 12시)/); return m ? (m[1] === '밤 12시' ? '자정까지' : m[1]) : ''; };
+  var nowT = new Date();
+  var rows = [];
+  EVENTS.forEach(function(e){
+    var d = kdate(e.d);
+    if (d >= today && d <= wkEnd) rows.push({ d: d, name: shortName(e), time: timeOf(e), url: e.url, btn: /마감/.test(e.title) ? '제출' : '입장' });
+    var dl = (typeof askDeadline === 'function') ? askDeadline(e) : null;
+    if (dl && e.ask && e.ask.url && dl >= today && dl <= wkEnd && nowT >= askOpen(e))
+      rows.push({ d: dl, name: shortName(e).replace(' 수업', '').replace('팬딩 ', '') + ' 슬라이도 마감', time: '', url: e.ask.url, btn: '질문' });
+  });
+  rows.sort(function(a, b){ return a.d - b.d; });
+  if (rows.length){
+    nx.className = 'next sm';
+    nx.innerHTML = '<div class="l">이번 주 일정</div>' + rows.map(function(r){
+      var isToday = +r.d === +today;
+      return '<div class="sm-row' + (isToday ? ' today' : '') + '"><span class="sm-d">' + (isToday ? '오늘' : (r.d.getMonth()+1) + '/' + r.d.getDate()) + '<small>' + DOW[r.d.getDay()] + '</small></span>' +
+        '<span class="sm-t">' + esc(r.name) + (r.time ? '<small>' + r.time + '</small>' : '') + '</span>' +
+        (r.url ? '<a href="' + r.url + '" target="_blank" rel="noopener">' + r.btn + '</a>' : '<span></span>') + '</div>';
+    }).join('');
     nx.hidden = false;
   } else if (upcoming){
     var ud = kdate(upcoming.d);
