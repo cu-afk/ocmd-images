@@ -48,6 +48,40 @@
   .next .askl.closed{background:#ecebf0}
   .next .askl.closed span{color:#77767f}
   .next .askl.closed em{flex:none;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#a5a4ad;border-radius:999px;padding:2px 9px;margin-right:2px}
+  .next.tl,.next.hl{background:#fff;border:1.5px solid #3f3896;padding:18px 16px 10px}
+  .next.tl .l,.next.hl .l{font-size:14px;font-weight:800;color:#3f3896;margin:0 2px 8px}
+  .tl-row{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:14px 2px;border-top:1px solid #ecebf3}
+  .tl-row:nth-child(2){border-top:0}
+  .tl-row.today{background:#f4f2fd;border-radius:12px;border-top-color:transparent;margin:0 -8px;padding:14px 10px}
+  .tl-row.today + .tl-row{border-top-color:transparent}
+  .tl-row.past{opacity:.45}
+  .tl-d{text-align:center;line-height:1.15}
+  .tl-d b{display:block;font-size:19px;font-weight:800;color:#17171a}
+  .tl-d small{display:block;font-size:12px;color:#86868f;margin-top:2px}
+  .tl-d i{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;margin-top:6px;padding:1px 8px;border-radius:999px;background:#efedf8;color:#3f3896}
+  .tl-d i.now{background:#c2343f;color:#fff}
+  .tl-chip{display:inline-block;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:5px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+  .tl-chip.dl{background:#fdeeee;color:#c2343f}.tl-chip.p{background:#e9e6fb;color:#3f3896}.tl-chip.f{background:#e4f1fa;color:#1d6a96}.tl-chip.info{background:#efede9;color:#55555d}
+  .tl-t{font-size:16px;font-weight:700;line-height:1.45;color:#17171a}
+  .tl-m{font-size:13.5px;color:#6b6b74;margin-top:2px}
+  .tl-act{margin-top:9px}
+  .tl-act a{display:inline-block;font-size:13.5px;font-weight:700;color:#3f3896;text-decoration:none;border:1.5px solid #c9c4ef;border-radius:999px;padding:5px 12px;background:#fff}
+  .tl-act a.pri{background:#3f3896;border-color:#3f3896;color:#fff}
+  .next.tl .askl,.next.hl .askl{background:#f6f5fb}
+  .hl-big{background:#f4f2fd;border-radius:14px;padding:14px 14px 12px;margin-bottom:6px}
+  .hl-bk{font-size:13px;font-weight:800;color:#c2343f}
+  .hl-bt{font-size:17px;font-weight:800;line-height:1.45;margin-top:2px}
+  .hl-bm{font-size:13.5px;color:#6b6b74;margin-top:2px}
+  .hl-btn{display:block;text-align:center;margin-top:10px;background:#3f3896;color:#fff;text-decoration:none;font-weight:700;font-size:15px;border-radius:12px;padding:11px}
+  .hl-row{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:start;padding:12px 2px;border-top:1px solid #ecebf3}
+  .hl-row:first-child{border-top:0}
+  .hl-row.past{opacity:.45}
+  .hl-d{font-size:15px;font-weight:800;text-align:center;line-height:1.2}
+  .hl-d small{display:block;font-size:11.5px;font-weight:600;color:#86868f}
+  .hl-t{font-size:15px;font-weight:700;line-height:1.45}
+  .hl-t small{display:block;font-size:12.5px;font-weight:500;color:#6b6b74}
+  .hl-row a{font-size:13px;font-weight:700;color:#3f3896;text-decoration:none;border:1.5px solid #c9c4ef;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .hl-row em{font-style:normal;font-size:12px;font-weight:700;color:#86868f;padding-top:3px}
   .next .wk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
   .next .wk li{background:rgba(255,255,255,.55);border-radius:14px;padding:12px 14px}
   .next .wk li.today{background:#fff;box-shadow:0 0 0 2px #3f3896 inset}
@@ -772,15 +806,18 @@ var INFO = [
     .sort(function(a,b){ return a.d.localeCompare(b.d); })[0];
   var evBtn = function(e){ return e.url ? '<a class="nx-btn" href="' + e.url + '" target="_blank" rel="noopener">' + esc(e.cta || '바로가기') + ' ↗</a>' : ''; };
   if (weekEv.length){
-    nx.innerHTML = '<div class="l">이번 주 일정 · ' + md(wkStart) + ' ~ ' + md(wkEnd) + '</div><ul class="wk">' +
-      weekEv.map(function(e){
-        var ed = kdate(e.d), last = kdate(e.end || e.d);
-        var diff = Math.round((ed - today) / 86400000);
-        var past = last < today;
-        var badge = past ? '<span class="dd done">완료</span>' : (diff <= 0 ? '<span class="dd">오늘</span>' : '<span class="dd soft">D-' + diff + '</span>');
-        return '<li class="' + (past ? 'past' : '') + (diff === 0 ? ' today' : '') + '"><div class="wd">' + md(ed) + badge + '</div>' +
-          '<div class="t">' + esc(e.title) + '</div><div class="m">' + esc(e.meta || '') + '</div>' + (past ? '' : evBtn(e) + askLine(e, today)) + '</li>';
-      }).join('') + '</ul>';
+    var kind = function(e){ if (/마감/.test(e.title)) return ['dl','마감']; if (e.type === 'p' && /^본강의/.test(e.title)) return ['p','본강의']; if (e.type === 'f') return ['f', /합동라이브/.test(e.title) ? '라이브' : '특강']; return ['info','안내']; };
+    var clean = function(t){ return t.replace(/^본강의 (\d) — /, '챕터 $1 · ').replace(/^특강 — /, ''); };
+    var shortDate = function(d){ return (d.getMonth()+1) + '/' + d.getDate(); };
+
+    nx.className = 'next tl';
+    nx.innerHTML = '<div class="l">이번 주 일정 · ' + md(wkStart) + ' ~ ' + md(wkEnd) + '</div>' + weekEv.map(function(e){
+      var ed = kdate(e.d), last = kdate(e.end || e.d), diff = Math.round((ed - today) / 86400000), past = last < today, k = kind(e);
+      var badge = past ? '<i>완료</i>' : (diff <= 0 ? '<i class="now">오늘</i>' : '<i>D-' + diff + '</i>');
+      var act = (!past && e.url) ? '<div class="tl-act"><a class="' + (diff === 0 || k[0] === 'dl' ? 'pri' : '') + '" href="' + e.url + '" target="_blank" rel="noopener">' + esc(e.cta || '바로가기') + ' ↗</a></div>' : '';
+      return '<div class="tl-row' + (past ? ' past' : '') + (diff === 0 ? ' today' : '') + '"><div class="tl-d"><b>' + shortDate(ed) + '</b><small>' + DOW[ed.getDay()] + '요일</small>' + badge + '</div>' +
+        '<div><div class="tl-t"><span class="tl-chip ' + k[0] + '">' + k[1] + '</span>' + esc(clean(e.title)) + '</div><div class="tl-m">' + esc(e.meta || '') + '</div>' + act + (past ? '' : askLine(e, today)) + '</div></div>';
+    }).join('');
     nx.hidden = false;
   } else if (upcoming){
     var ud = kdate(upcoming.d);
