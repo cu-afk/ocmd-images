@@ -19,8 +19,11 @@ var EVENTS = [
   { d: '2026-11-28', type: 'p', star: true, title: '3기 오프라인 킥오프', meta: '스카이아트홀 · 오후 1시~5시 (12시부터 입장)' },
   { d: '2026-12-01', type: 'p', star: true, title: '본강의 1 — 수익화 목표 설정 & 오리지널 코드 진단', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7685/', cta: '챕터 1 강의실 가기' },
   { d: '2026-12-03', type: 'f', title: '특강', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7715/', cta: '12/3 특강 들어가기' },
+  { d: '2026-12-07', type: 'p', star: true, title: '1주차 숙제(은환매직) 제출 마감', meta: '밤 12시까지 · 카페 글 주소로 제출', url: 'https://tally.so/r/7X2b9P', cta: '은환매직 제출하기' },
   { d: '2026-12-08', type: 'p', title: '본강의 2 — 수익 모델 & 내 타깃 정의', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7686/', cta: '챕터 2 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/4c35txe' } },
   { d: '2026-12-10', type: 'f', title: '특강 — 잘 버는 선배들의 공통점 Case Study', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7728/', cta: '12/10 특강 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/iyso7zn' } },
+  { d: '2026-12-11', type: 'p', title: '다음 주 슬라이도 오픈', meta: '오후 2시 · 챕터 3, 12/17 특강' },
+  { d: '2026-12-13', type: 'p', title: '챕터 2 만족도 조사 마감', meta: '설문지는 12/8 강의 후 안내' },
   { d: '2026-12-15', type: 'p', title: '본강의 3 — 타깃 & 콘텐츠 전략 설계', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7687/', cta: '챕터 3 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/0ekeluu' } },
   { d: '2026-12-17', type: 'f', title: '멘탈강의 1회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7730/', cta: '12/17 특강 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/tjcq3i5' } },
   { d: '2026-12-22', type: 'p', title: '본강의 4 — 시장 트렌드 & 경쟁사 분석', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7688/', cta: '챕터 4 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/bn8np6y' } },
@@ -40,8 +43,8 @@ var EVENTS = [
   { d: '2027-02-27', type: 'p', star: true, title: '100일 종강 기념 오프라인 모임', meta: '장소와 시간은 추후 안내' }
 ];
 
-/* 질문함(슬라이도) 마감: 수업 이틀 전 밤 12시 (본강의 화 → 일요일, 팬딩 특강 목 → 화요일).
-   다른 날로 바꾸려면 그 일정에 ask: { until: 'YYYY-MM-DD' }, 질문함이 없으면 noAsk: true 를 넣어요.
+/* 슬라이도(질문함) 마감: 수업 이틀 전 밤 12시 (본강의 화 → 일요일, 팬딩 특강 목 → 화요일).
+   다른 날로 바꾸려면 그 일정에 ask: { until: 'YYYY-MM-DD' }, 슬라이도가 없으면 noAsk: true 를 넣어요.
    슬라이도 링크는 ask: { url: '...' } 로 넣으면 '질문 남기기' 버튼이 생겨요. 링크가 없으면 마감일만 보여요. */
 function askDeadline(e){
   if (e.noAsk || !(e.type === 'p' || e.type === 'f') || !/밤 9시/.test(e.meta || '')) return null;
@@ -51,7 +54,7 @@ function askDeadline(e){
   return d;
 }
 function askOpen(e){
-  /* 질문함 오픈: 수업 주의 직전 금요일 오후 2시. 다른 시각이면 ask: { open: 'YYYY-MM-DDTHH:MM' } */
+  /* 슬라이도 오픈: 수업 주의 직전 금요일 오후 2시. 다른 시각이면 ask: { open: 'YYYY-MM-DDTHH:MM' } */
   if (e.ask && e.ask.open) return new Date(e.ask.open + ':00+09:00');
   var p = e.d.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
   d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7) - 3);
@@ -61,13 +64,13 @@ function askLine(e, today){
   var d = askDeadline(e); if (!d) return '';
   var W = ['일','월','화','수','목','금','토'];
   function md(x){ return (x.getMonth() + 1) + '/' + x.getDate() + '(' + W[x.getDay()] + ')'; }
-  if (today > d) return '<div class="askl closed"><span>질문함이 마감되었습니다.</span></div>';
+  if (today > d) return '<div class="askl closed"><span>슬라이도가 마감되었습니다.</span></div>';
   var o = askOpen(e);
   if (new Date() < o){
     var k = new Date(o.getTime() + 9 * 3600000), h = k.getUTCHours(), od = (k.getUTCMonth() + 1) + '/' + k.getUTCDate() + '(' + W[k.getUTCDay()] + ')';
-    return '<div class="askl soon"><span>질문함 오픈 ' + od + ' ' + (h < 12 ? '오전 ' : '오후 ') + ((h + 11) % 12 + 1) + '시</span></div>';
+    return '<div class="askl soon"><span>슬라이도 오픈 ' + od + ' ' + (h < 12 ? '오전 ' : '오후 ') + ((h + 11) % 12 + 1) + '시</span></div>';
   }
-  var label = +today === +d ? '오늘 자정 질문 마감' : '질문 마감 ' + md(d) + ' 자정';
+  var label = +today === +d ? '오늘 자정 슬라이도 마감' : '슬라이도 마감 ' + md(d) + ' 자정';
   return '<div class="askl"><span>' + label + '</span>' + (e.ask && e.ask.url ? '<a href="' + e.ask.url + '" target="_blank" rel="noopener">질문 남기기 ↗</a>' : '') + '</div>';
 }
 
