@@ -19,11 +19,11 @@ var EVENTS = [
   { d: '2026-11-28', type: 'p', star: true, title: '3기 오프라인 킥오프', meta: '스카이아트홀 · 오후 1시~5시 (12시부터 입장)' },
   { d: '2026-12-01', type: 'p', star: true, title: '본강의 1 — 수익화 목표 설정 & 오리지널 코드 진단', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7685/', cta: '챕터 1 강의실 가기' },
   { d: '2026-12-03', type: 'f', title: '특강', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7715/', cta: '12/3 특강 들어가기' },
-  { d: '2026-12-07', type: 'p', star: true, title: '1주차 숙제(은환매직) 제출 마감', meta: '밤 12시까지 · 카페 글 주소로 제출', url: 'https://tally.so/r/7X2b9P', cta: '은환매직 제출하기' },
+  { d: '2026-12-07', type: 'p', star: true, short: '1주차 숙제 제출', title: '1주차 숙제(은환매직) 제출 마감', meta: '밤 12시까지 · 카페 글 주소로 제출', url: 'https://tally.so/r/7X2b9P', cta: '은환매직 제출하기' },
   { d: '2026-12-08', type: 'p', title: '본강의 2 — 수익 모델 & 내 타깃 정의', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7686/', cta: '챕터 2 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/4c35txe' } },
   { d: '2026-12-10', type: 'f', title: '특강 — 잘 버는 선배들의 공통점 Case Study', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7728/', cta: '12/10 특강 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/iyso7zn' } },
-  { d: '2026-12-11', type: 'p', title: '다음 주 슬라이도 오픈', meta: '오후 2시 · 챕터 3, 12/17 특강' },
-  { d: '2026-12-13', type: 'p', title: '챕터 2 만족도 조사 마감', meta: '설문지는 12/8 강의 후 안내' },
+  { d: '2026-12-11', type: 'p', short: '다음 주 슬라이도 오픈', title: '다음 주 슬라이도 오픈', meta: '오후 2시 · 챕터 3, 12/17 특강' },
+  { d: '2026-12-13', type: 'p', short: '챕터 2 만족도 조사 마감', title: '챕터 2 만족도 조사 마감', meta: '설문지는 12/8 강의 후 안내' },
   { d: '2026-12-15', type: 'p', title: '본강의 3 — 타깃 & 콘텐츠 전략 설계', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7687/', cta: '챕터 3 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/0ekeluu' } },
   { d: '2026-12-17', type: 'f', title: '멘탈강의 1회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7730/', cta: '12/17 특강 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/tjcq3i5' } },
   { d: '2026-12-22', type: 'p', title: '본강의 4 — 시장 트렌드 & 경쟁사 분석', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7688/', cta: '챕터 4 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/bn8np6y' } },
@@ -76,3 +76,49 @@ function askLine(e, today){
 
 /* 오늘 날짜를 한국 시간 기준으로 (해외에서 열어도 일정·마감이 한국 날짜에 맞게) */
 function kstToday(){ var k = new Date(Date.now() + 9 * 3600000); return new Date(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()); }
+
+/* '이번 주 일정' 카드 — 공지 게시판과 결제자 안내 페이지가 함께 써요.
+   한 일정당 한 줄(날짜 · 할 일 · 버튼), 지난 일정은 회색으로 '완료'·'마감'. 슬라이도는 열려 있는 동안 마감일에 한 줄로 보여요.
+   이번 주 일정이 모두 지나면(nextIfDone) 다음 주 일정을 보여 줘요. */
+function weekShortName(e){
+  if (e.short) return e.short;
+  var m = e.title.match(/^본강의 (\d)/); if (m) return '챕터 ' + m[1] + ' 수업';
+  if (/합동라이브/.test(e.title)) return '합동라이브';
+  if (/멘탈강의/.test(e.title)) return e.title.replace(/.*(멘탈강의 \d회차).*/, '$1');
+  if (/Wrap Up/.test(e.title)) return e.title.replace(/.*(Wrap Up \d회차).*/, '$1');
+  if (e.type === 'f') return '팬딩 특강';
+  return e.title;
+}
+function weekRows(from, to, today){
+  function kd(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function timeOf(e){ var m = (e.meta || '').match(/(밤 \d+시|오후 \d+시|오전 \d+시)/); return m ? (m[1] === '밤 12시' ? '자정까지' : m[1]) : ''; }
+  var now = new Date(), rows = [];
+  EVENTS.forEach(function(e){
+    var d = kd(e.d);
+    if (d >= from && d <= to) rows.push({ d: d, name: weekShortName(e), time: timeOf(e), url: e.url, btn: /마감/.test(e.title) ? '제출' : '입장', past: d < today });
+    var dl = askDeadline(e);
+    if (dl && e.ask && e.ask.url && dl >= from && dl <= to && now >= askOpen(e))
+      rows.push({ d: dl, name: (e.type === 'p' ? weekShortName(e).replace(' 수업', '') : '특강') + ' 슬라이도 마감', time: '', url: e.ask.url, btn: '질문', past: dl < today });
+  });
+  return rows.sort(function(a, b){ return a.d - b.d; });
+}
+function renderWeekCard(el, today, nextIfDone){
+  if (!el) return false;
+  var W = ['일','월','화','수','목','금','토'];
+  var mon = new Date(today); mon.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  var sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+  var rows = weekRows(mon, sun, today), label = '이번 주 일정';
+  if (nextIfDone && !rows.some(function(r){ return !r.past; })){
+    var nm = new Date(mon); nm.setDate(mon.getDate() + 7); var ns = new Date(mon); ns.setDate(mon.getDate() + 13);
+    var nr = weekRows(nm, ns, today); if (nr.length){ rows = nr; label = '다음 주 일정'; }
+  }
+  if (!rows.length) return false;
+  el.innerHTML = '<div class="wk-l">' + label + '</div>' + rows.map(function(r){
+    var isToday = +r.d === +today;
+    return '<div class="wk-row' + (isToday ? ' today' : '') + (r.past ? ' past' : '') + '"><span class="wk-d">' + (isToday ? '오늘' : (r.d.getMonth() + 1) + '/' + r.d.getDate()) + '<small>' + W[r.d.getDay()] + '</small></span>' +
+      '<span class="wk-t">' + r.name + (r.time ? '<small>' + r.time + '</small>' : '') + '</span>' +
+      (r.past ? '<em>' + (r.btn !== '입장' ? '마감' : '완료') + '</em>' : (r.url ? '<a href="' + r.url + '" target="_blank" rel="noopener">' + r.btn + '</a>' : '<span></span>')) + '</div>';
+  }).join('');
+  el.hidden = false;
+  return true;
+}
