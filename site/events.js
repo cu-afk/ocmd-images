@@ -53,7 +53,7 @@ function askDeadline(e){
 function askLine(e, today){
   var d = askDeadline(e); if (!d) return '';
   var W = ['일','월','화','수','목','금','토'], t = (d.getMonth() + 1) + '/' + d.getDate() + '(' + W[d.getDay()] + ')';
-  if (today > d) return '<div class="askl closed"><span>질문 마감 ' + t + '</span><em>마감됨</em></div>';
+  if (today > d) return '<div class="askl closed"><span>질문함이 마감되었습니다.</span></div>';
   var label = +today === +d ? '오늘 자정 질문 마감' : '질문 마감 ' + t + ' 자정';
   return '<div class="askl"><span>' + label + '</span>' + (e.ask && e.ask.url ? '<a href="' + e.ask.url + '" target="_blank" rel="noopener">질문 남기기 ↗</a>' : '') + '</div>';
 }
