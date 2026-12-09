@@ -33,9 +33,13 @@
   .span b{font-size:17px}
   .span .mid{text-align:center;font-size:12px;color:#a9a9b2}
   .span .mid b{display:block;font-size:22px;color:#fff}
-  .countdown{text-align:center;font-size:14px;color:var(--ink-2);margin:10px 0 0}
-  .countdown b{color:var(--brand-ink)}
-  .video{margin-top:20px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+  .countdown{text-align:center;font-size:16px;font-weight:700;color:var(--ink);margin:12px auto 0;background:var(--soft);border:1.5px solid var(--brand);border-radius:999px;padding:10px 18px;width:fit-content;max-width:100%}
+  .countdown b{color:var(--brand-ink);font-size:19px;font-weight:800}
+  .countdown:empty{display:none}
+  .span{position:relative;overflow:hidden}
+  .span>div{position:relative;z-index:1}
+  .span .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(184,180,227,.18),rgba(184,180,227,.38));z-index:0;border-right:2px solid var(--brand)}
+  .video{margin-top:10px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
   .video iframe{display:block;width:100%;height:100%;border:0}
 
   .tabbar{position:sticky;top:0;z-index:15;background:rgba(248,247,252,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -409,14 +413,13 @@
   <div class="brand"><img class="logo" src="https://ocmd-premium3.vercel.app/logo.png" alt="OCMD 오콘목달" width="115" height="32"></div>
   <p class="label">PREMIUM CLASS · 3기</p>
   <h1>프리미엄 클래스 3기에<br>오신 걸 환영해요 💌</h1>
-  <p>“이제 뭘 하면 되지?” 싶으셨다면, 이 페이지만 따라오시면 돼요. 매주 하실 일은 아래 <strong>① 지금 할 일</strong>에 한 줄씩 모아 두었어요.</p>
+  <p>매주 화요일 본강의가 끝나면, 그 주에 할 일과 숙제 제출처를 이 페이지 맨 위 <strong>① 지금 할 일</strong>에 새로 올려 둬요. 새 공지가 올라오면 팝업으로도 알려 드려요.</p>
   <div class="span" aria-label="100일 일정">
     <div><small>킥오프</small><b>11.28 (토)</b></div>
     <div class="mid"><b>100일</b>함께 달려요</div>
     <div style="text-align:right"><small>종강</small><b>2.27 (토)</b></div>
   </div>
   <p class="countdown" id="countdown"></p>
-  <div class="video"><iframe src="https://www.youtube.com/embed/W8lxZHa512k?rel=0&amp;playsinline=1" title="프리미엄 클래스 3기 안내 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
   <p class="tabhint">👇 아래 탭에서 혜택강의 순서, 100일 일정, 공지 게시판까지 볼 수 있어요</p>
 </header>
 
@@ -493,8 +496,10 @@
     </div>
     <p class="sm" style="margin-top:12px">※ 하다가 막히면 조 단톡방에 편하게 이야기해 주세요.</p>
     <details class="firstbox">
-      <summary><div><b>처음 오셨나요? (퍼실 · 11/8 이후 결제자)</b><small>팬딩 가입 → 시작 설문지 → CC방 순서로 먼저 해 주세요</small></div></summary>
+      <summary><div><b>처음 오셨나요? (퍼실 · 11/8 이후 결제자)</b><small>은환쌤 환영 영상 → 팬딩 가입 → 시작 설문지 → CC방 순서로 먼저 해 주세요</small></div></summary>
       <div class="inner">
+        <p class="sm" style="margin:4px 6px 0"><b style="color:var(--ink)">▶ 은환쌤 환영 영상 (7분)</b> · 프리미엄 클래스 3기가 어떻게 흘러가는지 먼저 들어 보세요.</p>
+      <div class="video"><iframe src="https://www.youtube.com/embed/W8lxZHa512k?rel=0&amp;playsinline=1" title="프리미엄 클래스 3기 안내 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
         <p class="sm" style="margin:0 6px 4px">퍼실로 선정되신 분, 11/8 이후에 결제하신 분은 아래 세 가지를 먼저 해 주세요. 조 배정과 각종 혜택을 빠짐없이 챙겨 드리려고 해요. 이미 하셨다면 건너뛰셔도 돼요.</p>
         <article class="task card" data-task="1">
           <div class="task-head"><span class="num">1</span><h3>팬딩 무료 가입하고 오은환쌤 팔로우하기</h3></div>
@@ -810,7 +815,7 @@ renderWeekCard(document.getElementById('weekcard'), kstToday(), true);
   var day = 86400000;
   var toKick = Math.ceil((kickoff - now)/day);
   if (toKick > 0) el.innerHTML = '킥오프까지 <b>D-' + toKick + '</b>';
-  else if (now < end) el.innerHTML = '100일 중 <b>' + (Math.floor((now - kickoff)/day) + 1) + '일째</b>를 함께하고 있어요';
+  else if (now < end){ var dn = Math.floor((now - kickoff)/day) + 1; el.innerHTML = '💜 100일 중 <b>' + dn + '일째</b>를 함께하고 있어요 💜'; var sp = document.querySelector('.span'); if (sp){ var f = document.createElement('i'); f.className = 'fill'; f.style.width = Math.min(100, Math.round((now - kickoff) / (end - kickoff) * 100)) + '%'; sp.insertBefore(f, sp.firstChild); } }
   document.querySelectorAll('[data-from],[data-until]').forEach(function(c){ var f = c.dataset.from ? new Date(c.dataset.from) : 0, u = c.dataset.until ? new Date(c.dataset.until) : Infinity; c.hidden = !(now >= f && now < u); });
 
   var activeTab = 'todo';
