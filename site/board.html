@@ -130,6 +130,10 @@
   .nt .tg.lec{background:var(--lav);color:var(--lav-ink)}
   .due{font-weight:700;color:var(--pink-ink)}
   .nt{scroll-margin-top:90px}
+  .nt.alert{border:2px solid var(--pink-ink);background:#fff6f6;box-shadow:0 3px 14px rgba(194,52,63,.14)}
+  .nt.alert .tt{color:var(--pink-ink);font-weight:800}
+  .nt .tg.alert{background:var(--pink-ink);color:#fff}
+  .nt.alert .nb{border-top-color:#f3c9cc}
   .imgset{margin:12px 0 18px}
   .imgset>summary{cursor:pointer;list-style:none;text-align:center;font-size:14px;font-weight:700;color:var(--ink-2);background:#efede9;border-radius:12px;padding:11px 14px}
   .imgset>summary::-webkit-details-marker{display:none}
@@ -876,27 +880,8 @@
 
 <script src="/homework.js"></script>
 <script src="/events.js"></script>
+<script src="/notices.js"></script>
 <script>
-var NOTICES = [
-  /* until: 마감일. 마감일 다음 날이 되면 자동으로 '지난 공지'로 옮겨져요. 마감일이 없으면 status로 정해요. */
-  { date: '2026-12-09', tag: '안내', must: true, status: 'open', title: '줌 입장 이름 변경 필수 안내 · 조 / 이름 / 닉네임', body: 'n-1209' },
-  { date: '2026-12-07', until: '2026-12-13', tag: '안내', must: true, status: 'open', title: '12월 2주차 공지 · 숙제 제출, 챕터 2, 특강 슬라이도, 만족도 조사', body: 'n-1207' },
-  { date: '2026-12-04', until: '2026-12-07', tag: '숙제', must: true, status: 'open', title: '1주차 숙제 · 은환매직 1편 올리고 제출하는 방법', body: 'n-1204' },
-  { date: '2026-11-30', until: '2026-12-06', tag: '안내', must: true, status: 'open', title: '12월 1주차 공지 · 수업 링크, 다시보기, 설문·이벤트, CC방 안내', body: 'n-1201' },
-  { date: '2026-11-26', tag: '다시보기', must: true, status: 'done', title: '11/26 AI 특강 보는 방법 (11/27 오전 11시 업로드)', body: 'n-1126' },
-  { date: '2026-11-24', until: '2026-11-26', tag: '준비', must: true, status: 'done', title: 'AI 특강 전까지 AI 도구 4가지 설치해 주세요', body: 'n-install' },
-  { date: '2026-11-17', tag: '다시보기', must: true, status: 'done', title: '11/17 즉문즉답 Q&A 세션 보는 방법', body: 'n-1117' },
-  { date: '2026-11-17', until: '2026-11-22', tag: '설문', must: true, status: 'done', title: 'AI 특강 사전 설문에 참여해 주세요', body: 'n-ai' },
-  { date: '2026-11-13', until: '2026-11-19', tag: '설문', must: true, status: 'done', title: '11/28 킥오프 참석 여부를 알려 주세요', body: 'n-kick' },
-  { date: '2026-11-13', tag: '준비', must: true, status: 'done', title: '[퍼실·추가 결제자] 팬딩 가입 + 시작 설문지 두 가지', body: 'n-1113' },
-  { date: '2026-11-12', until: '2026-11-27', tag: '준비', status: 'done', title: '킥오프 전까지 할 일 · 혜택강의 듣는 순서', body: 'n-1112' },
-  { date: '2026-11-06', tag: '강의', status: 'done', title: '프리미엄 클래스 3기 강의 안내', body: 'n-1106' },
-  { until: '2026-11-08', tag: '준비', status: 'done', title: '결제 후 해야 하는 2가지', body: 'n-1108' }
-];
-  function noticeStatus(n){
-    if (n.until){ var e = new Date(n.until + 'T00:00:00+09:00'); e.setDate(e.getDate() + 1); if (new Date() >= e) return 'done'; }
-    return n.status;
-  }
 
 /* 필독 고정 공지: 킥오프 전까지 할 일 · 혜택강의 (체크 상태는 결제자 안내 페이지와 공유) */
 var PIN = '<div class="pin"><div class="pin-h"><span class="tg">필독</span><b>킥오프 전까지 할 일 · 혜택강의 듣는 순서</b><span class="due">11.12 (목)</span></div><p class="pin-s">11/28 킥오프 전까지 아래 할 일을 챙겨 주세요</p>' +
@@ -927,11 +912,11 @@ var INFO = [
   function kdate(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
   var today = (typeof kstToday === 'function') ? kstToday() : (function(){ var d = new Date(); d.setHours(0,0,0,0); return d; })();
   var nList = document.getElementById('notice-list');
-  var tagClass = function(t){ return ({ '필독':'must', '강의':'lec', '정보':'info', '다시보기':'rp', '설문':'sv', '이벤트':'evt', '준비':'prep', '숙제':'evt' })[t] || ''; };
+  var tagClass = function(t){ return ({ '필독':'must', '강의':'lec', '정보':'info', '다시보기':'rp', '설문':'sv', '이벤트':'evt', '준비':'prep', '숙제':'evt', '필수 확인':'alert' })[t] || ''; };
   var mustMark = function(n){ return n.must && noticeStatus(n) === 'open' ? '<span class="mk">필독</span>' : ''; };
   function renderNotices(status){
     var rows = NOTICES.filter(function(n){ return noticeStatus(n) === status; })
-      .sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); });
+      .sort(function(a,b){ return (status === 'open' ? ((b.alert?1:0) - (a.alert?1:0)) : 0) || (b.date||'').localeCompare(a.date||''); });
     var PIN_ON = false; /* 고정 카드 다시 쓰려면 true */
     var pin = (status === 'open' && PIN_ON) ? PIN : '';
     if (!rows.length && pin){ nList.innerHTML = pin; bindPin(); return; }
@@ -945,7 +930,7 @@ var INFO = [
       var d = n.date ? kdate(n.date) : null;
       var ds = d ? (d.getMonth()+1) + '.' + d.getDate() + ' (' + DOW[d.getDay()] + ') 공지' : '';
       if (n.until){ var ud = kdate(n.until); ds += (ds ? ' · ' : '') + '<b class="due">' + (ud.getMonth()+1) + '.' + ud.getDate() + ' (' + DOW[ud.getDay()] + ') 마감</b>'; }
-      if (n.body) return '<details class="nt" id="' + n.body.replace(/^n-/, 'notice-') + '"><summary>' + (n.tag ? '<span class="tg ' + tagClass(n.tag) + '">' + esc(n.tag) + '</span>' : '') + '<span class="tt">' + esc(n.title) + mustMark(n) + (ds ? '<span class="dt">' + ds + '</span>' : '') + '</span><span class="ar">+</span></summary><div class="nb">' + document.getElementById(n.body).innerHTML + '<button type="button" class="cplink" data-id="' + n.body.replace(/^n-/, 'notice-') + '">🔗 이 공지 링크 복사</button></div></details>';
+      if (n.body) return '<details class="nt' + (n.alert && noticeStatus(n) === 'open' ? ' alert' : '') + '" id="' + n.body.replace(/^n-/, 'notice-') + '"><summary>' + (n.tag ? '<span class="tg ' + tagClass(n.tag) + '">' + esc(n.tag) + '</span>' : '') + '<span class="tt">' + esc(n.title) + mustMark(n) + (ds ? '<span class="dt">' + ds + '</span>' : '') + '</span><span class="ar">+</span></summary><div class="nb">' + document.getElementById(n.body).innerHTML + '<button type="button" class="cplink" data-id="' + n.body.replace(/^n-/, 'notice-') + '">🔗 이 공지 링크 복사</button></div></details>';
       return '<a class="item" href="' + esc(n.url) + '" target="_blank" rel="noopener">' +
         (n.tag ? '<span class="tg ' + tagClass(n.tag) + '">' + esc(n.tag) + '</span>' : '') +
         '<span class="tt">' + esc(n.title) + mustMark(n) + (ds ? '<span class="dt">' + ds + '</span>' : '') + '</span><span class="ar">↗</span></a>';
@@ -968,6 +953,8 @@ var INFO = [
     renderNotices(b.dataset.n);
   }); });
   renderNotices('open');
+  /* 게시판을 열면 지금 올라와 있는 공지는 확인한 것으로 기록해요 (결제자 안내 페이지 팝업이 다시 뜨지 않게) */
+  markNoticesSeen(openNotices().map(function(n){ return n.body; }));
   /* 공지 개별 링크: board#notice-1201 처럼 열면 해당 공지가 펼쳐진 채로 보여요 */
   function openFromHash(){
     var id = decodeURIComponent(location.hash.slice(1));
