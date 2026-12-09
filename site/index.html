@@ -311,6 +311,28 @@
   .ms .t{font-size:16px;font-weight:700}
   .ms .s{font-size:14px;color:var(--ink-2)}
   .curri{margin-top:12px;padding:2px 20px}
+  .curri summary .room{grid-column:3;align-self:center;font-size:12.5px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--brand);border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .curri summary .room.wait{background:transparent;color:var(--ink-3);font-weight:600;padding:5px 0}
+  .curri details.past .tt,.curri details.past .n{color:var(--ink-3)}
+  .curri details.past .tt{font-weight:600}
+  .curri details.past .n{color:#2f7a45}
+  .curri .badge{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--brand-ink);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+  .curri details.next{background:var(--soft);margin:0 -20px;padding:0 20px;border-top-color:transparent}
+  .hflow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;position:relative}
+  .hflow::before{content:"";position:absolute;left:16.6%;right:16.6%;top:9px;height:2px;background:var(--line)}
+  .hs{position:relative;text-align:center;padding:0 2px}
+  .hs i{display:block;width:16px;height:16px;margin:2px auto 10px;border-radius:50%;background:var(--paper);border:2px solid var(--brand-ink);position:relative}
+  .hs p{margin:0}
+  .hs .w{font-size:12.5px;font-weight:700;color:var(--ink-3)}
+  .hs .t{font-size:17px;font-weight:800;margin-top:1px}
+  .hs .p{font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.4}
+  .hs.past{opacity:.45}
+  .hs.past i{background:var(--brand-ink)}
+  .hs.now{background:var(--soft);border:1.5px solid var(--brand-ink);border-radius:14px;padding:8px 4px 10px;margin-top:-10px}
+  .hs.now i{width:20px;height:20px;margin-top:0;background:var(--brand-ink);box-shadow:0 0 0 4px var(--brand)}
+  .hs.now .t{color:var(--brand-ink)}
+  .hs .here{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--brand-ink);border-radius:999px;padding:2px 8px;margin-top:6px}
+  .hnote{margin:12px 0 0;font-size:14.5px;line-height:1.6;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
   .curri details{border-top:1px solid var(--line)}
   .curri details:first-child{border-top:0}
   .curri summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:20px 1fr 16px;gap:10px;align-items:start;padding:14px 0}
@@ -653,8 +675,34 @@
       <p class="sm" style="margin-top:8px">운영상의 이유로 일정은 바뀔 수 있어요. 바뀌면 그때그때 안내해 드릴게요.</p>
     </div>
 
+    <div class="block" id="curri">
+      <h3>2. 본강의 8회에서는 이걸 배워요</h3>
+      <p class="sm" style="margin:2px 0 0">프클 3기 커리큘럼이에요. 회차를 누르면 배우는 내용이 펼쳐지고, 「강의실 ↗」을 누르면 그 회차 팬딩 강의실로 들어가요. 강의실 링크는 수업 날에 열려요.</p>
+      <div class="card curri">
+        <details data-d="2026-12-01" data-url="https://fanding.kr/@ocmd_membership/course/1225/7685/"><summary><span class="n">1</span><span class="tt">수익화 목표 설정 &amp; 오리지널 코드 진단<small>12.1 (화)</small></span></summary><ol><li>나의 오리지널 코드와 자원을 바탕으로 ‘나다움’ 찾기</li><li>AI 진단 툴로 초기 수익화 방향 도출 &amp; 실행 목표 설정</li></ol></details>
+        <details data-d="2026-12-08" data-url="https://fanding.kr/@ocmd_membership/course/1225/7686/"><summary><span class="n">2</span><span class="tt">수익 모델 &amp; 내 타깃 정의<small>12.8 (화)</small></span></summary><ol><li>MVP 수익 모델 기획</li><li>내 타깃 고객 정의</li><li>페르소나 작성과 고객 문제·욕망 탐구</li></ol></details>
+        <details data-d="2026-12-15" data-url="https://fanding.kr/@ocmd_membership/course/1225/7687/"><summary><span class="n">3</span><span class="tt">타깃 &amp; 콘텐츠 전략 설계<small>12.15 (화)</small></span></summary><ol><li>고객 문제와 연결된 콘텐츠 흐름 설계</li><li>30일 콘텐츠 캘린더 제작</li><li>실행 가능한 전략 수립</li></ol></details>
+        <details data-d="2026-12-22" data-url="https://fanding.kr/@ocmd_membership/course/1225/7688/"><summary><span class="n">4</span><span class="tt">시장 트렌드 &amp; 경쟁사 분석<small>12.22 (화)</small></span></summary><ol><li>시장 트렌드와 경쟁사 분석 방법</li><li>분석 내용으로 ‘지금 필요한’ 콘텐츠 발굴</li><li>차별화 포인트와 시의성 전략 도출</li></ol></details>
+        <details data-d="2027-01-05" data-url="https://fanding.kr/@ocmd_membership/course/1225/7689/"><summary><span class="n">5</span><span class="tt">전환 구조 설계 (지갑 여는 구조)<small>1.5 (화)</small></span></summary><ol><li>콘텐츠 → 전환 → 수익 흐름 설계하기</li><li>CTA와 전환율 높이기, 연결 동선 설계</li><li>랜딩페이지 설득력 높이는 방법</li></ol></details>
+        <details data-d="2027-01-12" data-url="https://fanding.kr/@ocmd_membership/course/1225/7690/"><summary><span class="n">6</span><span class="tt">고객 경험 설계<small>1.12 (화)</small></span></summary><ol><li>고객이 다시 찾는 경험 설계</li><li>상담 프로세스와 피드백 시나리오 체계화</li><li>친절하고 부드러운 브랜드 경험 설계</li></ol></details>
+        <details data-d="2027-01-19" data-url="https://fanding.kr/@ocmd_membership/course/1225/7691/"><summary><span class="n">7</span><span class="tt">AI 활용, 콘텐츠 피드백<small>1.19 (화)</small></span></summary><ol><li>AI와 협업해 콘텐츠를 빠르게 만드는 법<small>자동화, 스타일 가이드, 지침 설정</small></li><li>실제로 AI와 콘텐츠를 피드백하는 법</li></ol></details>
+        <details data-d="2027-01-26" data-url="https://fanding.kr/@ocmd_membership/course/1225/7692/"><summary><span class="n">8</span><span class="tt">브랜딩, Q&amp;A<small>1.26 (화)</small></span></summary><ol><li>사랑받는 브랜드로 나아가기<small>‘나만의 정체성’을 콘텐츠로 무한히 확장</small></li><li>개인도, 브랜드도 브랜드가 된다는 것</li></ol></details>
+      </div>
+      <p class="sm" style="margin-top:8px">본강의와 혜택강의 모두 종강 후 3개월까지 다시 볼 수 있어요.</p>
+    </div>
+
+    <div class="block" id="flow">
+      <h3>3. 앞으로의 100일은 이렇게 흘러가요</h3>
+      <div class="hflow">
+        <div class="hs" data-from="2026-11-01" data-to="2026-11-30" data-s="11/10 혜택강의가 열렸고, 11/13부터 수강생 전체 단톡방(CC방)에 들어가요. 11/18에는 조가 정해지고 조별 단톡방도 열렸어요. 그리고 11/28(토) 강서구 스카이아트홀에서 열리는 오프라인 킥오프에서 처음 만나요."><i></i><p class="w">11월</p><p class="t">준비</p><p class="p">혜택강의 · 킥오프</p></div>
+        <div class="hs" data-from="2026-12-01" data-to="2027-01-31" data-s="매주 화요일 밤 9시 본강의 8회가 이어지고, 그 사이 목요일에는 팬딩특강이 열려요. 매달 말에는 수강생 합동라이브로 한 달을 함께 정리해요."><i></i><p class="w">12월 ~ 1월</p><p class="t">본강의</p><p class="p">화 본강의 · 목 특강</p></div>
+        <div class="hs" data-from="2027-02-01" data-to="2027-02-27" data-s="Wrap Up 특강 3회로 정리하고, 2/27(토) 종강 모임에서 100일을 함께 마무리해요."><i></i><p class="w">2월</p><p class="t">마무리</p><p class="p">Wrap Up · 종강</p></div>
+      </div>
+      <p class="hnote" id="hnote" hidden></p>
+    </div>
+
     <div class="block" id="kinds">
-      <h3>2. 이런 강의들이 있어요</h3>
+      <h3>4. 이런 강의들이 있어요</h3>
       <p class="sm" style="margin:2px 0 0">오콘목달에는 여러 개의 강의가 있는데요, 강의의 종류를 소개해 드려요. 이름이 비슷해서 헷갈렸다면 여기서 확인해 보세요.</p>
       <div class="card gloss">
         <div><b>본강의</b><span>프리미엄 클래스 3기의 핵심 강의예요. 12~1월 매주 화요일 밤 9시, 온라인 8회</span></div>
@@ -663,31 +711,6 @@
         <div><b>혜택강의</b><span>오콘목달 VOD 1~4탄과 현장강의(1+4탄) 녹화본이에요. 11/10부터 볼 수 있어요 (② 탭)</span></div>
         <div><b>무료특강</b><span>본강의 전, 11/3~6에 은환쌤과 먼저 만난 특강이에요 (② 탭 아래)</span></div>
       </div>
-    </div>
-
-    <div class="block">
-      <h3>3. 앞으로의 100일은 이렇게 흘러가요</h3>
-      <div class="ms">
-        <div><p class="w">11월 · 준비</p><p class="t">혜택강의로 먼저 시작해요</p><p class="s">11/10 혜택강의가 열렸고, 11/13부터 수강생 전체 단톡방(CC방)에 들어가요. 11/18에는 조가 정해지고 조별 단톡방도 열렸어요. 그리고 11/28(토) 강서구 스카이아트홀에서 열리는 오프라인 킥오프에서 처음 만나요.</p></div>
-        <div class="big"><p class="w">12월 ~ 1월 · 본강의</p><p class="t">화요일엔 본강의, 목요일엔 팬딩특강</p><p class="s">매주 화요일 밤 9시 본강의 8회가 이어지고, 그 사이 목요일에는 팬딩특강이 열려요. 매달 말에는 수강생 합동라이브로 한 달을 함께 정리해요.</p></div>
-        <div><p class="w">2월 · 마무리</p><p class="t">배운 걸 정리하고 함께 마무리해요</p><p class="s">Wrap Up 특강 3회로 정리하고, 2/27(토) 종강 모임에서 100일을 함께 마무리해요.</p></div>
-      </div>
-    </div>
-
-    <div class="block">
-      <h3>4. 본강의 8회에서는 이걸 배워요</h3>
-      <p class="sm" style="margin:2px 0 0">프클 3기 커리큘럼이에요. 회차를 누르면 펼쳐져요.</p>
-      <div class="card curri">
-        <details><summary><span class="n">1</span><span class="tt">수익화 목표 설정 &amp; 오리지널 코드 진단<small>12.1 (화)</small></span></summary><ol><li>나의 오리지널 코드와 자원을 바탕으로 ‘나다움’ 찾기</li><li>AI 진단 툴로 초기 수익화 방향 도출 &amp; 실행 목표 설정</li></ol></details>
-        <details><summary><span class="n">2</span><span class="tt">수익 모델 &amp; 내 타깃 정의<small>12.8 (화)</small></span></summary><ol><li>MVP 수익 모델 기획</li><li>내 타깃 고객 정의</li><li>페르소나 작성과 고객 문제·욕망 탐구</li></ol></details>
-        <details><summary><span class="n">3</span><span class="tt">타깃 &amp; 콘텐츠 전략 설계<small>12.15 (화)</small></span></summary><ol><li>고객 문제와 연결된 콘텐츠 흐름 설계</li><li>30일 콘텐츠 캘린더 제작</li><li>실행 가능한 전략 수립</li></ol></details>
-        <details><summary><span class="n">4</span><span class="tt">시장 트렌드 &amp; 경쟁사 분석<small>12.22 (화)</small></span></summary><ol><li>시장 트렌드와 경쟁사 분석 방법</li><li>분석 내용으로 ‘지금 필요한’ 콘텐츠 발굴</li><li>차별화 포인트와 시의성 전략 도출</li></ol></details>
-        <details><summary><span class="n">5</span><span class="tt">전환 구조 설계 (지갑 여는 구조)<small>1.5 (화)</small></span></summary><ol><li>콘텐츠 → 전환 → 수익 흐름 설계하기</li><li>CTA와 전환율 높이기, 연결 동선 설계</li><li>랜딩페이지 설득력 높이는 방법</li></ol></details>
-        <details><summary><span class="n">6</span><span class="tt">고객 경험 설계<small>1.12 (화)</small></span></summary><ol><li>고객이 다시 찾는 경험 설계</li><li>상담 프로세스와 피드백 시나리오 체계화</li><li>친절하고 부드러운 브랜드 경험 설계</li></ol></details>
-        <details><summary><span class="n">7</span><span class="tt">AI 활용, 콘텐츠 피드백<small>1.19 (화)</small></span></summary><ol><li>AI와 협업해 콘텐츠를 빠르게 만드는 법<small>자동화, 스타일 가이드, 지침 설정</small></li><li>실제로 AI와 콘텐츠를 피드백하는 법</li></ol></details>
-        <details><summary><span class="n">8</span><span class="tt">브랜딩, Q&amp;A<small>1.26 (화)</small></span></summary><ol><li>사랑받는 브랜드로 나아가기<small>‘나만의 정체성’을 콘텐츠로 무한히 확장</small></li><li>개인도, 브랜드도 브랜드가 된다는 것</li></ol></details>
-      </div>
-      <p class="sm" style="margin-top:8px">본강의와 혜택강의 모두 종강 후 3개월까지 다시 볼 수 있어요.</p>
     </div>
 
     <div class="block" id="save">
@@ -727,6 +750,29 @@
 <script>
 /* 이번 주 일정 카드: 공지 게시판과 같은 모양 (events.js의 renderWeekCard). 이번 주 일정이 다 지나면 다음 주 일정을 보여 줘요. */
 renderWeekCard(document.getElementById('weekcard'), kstToday(), true);
+/* ③ 100일 일정: 가로 흐름의 '지금 여기'와 본강의 회차(지난 수업 ✓, 다음 수업, 수업 날부터 강의실 링크)를 오늘 날짜(한국 시간)로 표시해요 */
+(function(){
+  var t = kstToday();
+  function d(x){ var a = x.split('-'); return new Date(+a[0], +a[1]-1, +a[2]); }
+  var note = document.getElementById('hnote');
+  document.querySelectorAll('.hflow .hs').forEach(function(h){
+    var f = d(h.dataset.from), e = d(h.dataset.to);
+    if (t > e) h.classList.add('past');
+    else if (t >= f){ h.classList.add('now'); h.insertAdjacentHTML('beforeend', '<span class="here">지금 여기</span>'); if (note){ note.innerHTML = h.dataset.s; note.hidden = false; } }
+  });
+  var md = function(x){ return (x.getMonth()+1) + '.' + x.getDate(); };
+  var nextSet = false;
+  document.querySelectorAll('.curri details[data-d]').forEach(function(el){
+    var day = d(el.dataset.d), sum = el.querySelector('summary'), tt = el.querySelector('.tt');
+    var a;
+    if (t >= day){ a = document.createElement('a'); a.className = 'room'; a.href = el.dataset.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '강의실 ↗'; a.addEventListener('click', function(ev){ ev.stopPropagation(); }); }
+    else { a = document.createElement('span'); a.className = 'room wait'; a.textContent = md(day) + ' 열려요'; }
+    sum.style.gridTemplateColumns = '20px 1fr auto 16px';
+    sum.insertBefore(a, null);
+    if (t > day){ el.classList.add('past'); el.querySelector('.n').textContent = '✓'; }
+    else if (!nextSet){ nextSet = true; el.classList.add('next'); var b = document.createElement('span'); b.className = 'badge'; b.textContent = (t.getTime() === day.getTime()) ? '오늘' : '다음 수업'; tt.insertBefore(b, tt.querySelector('small')); }
+  });
+})();
 </script>
 <script>
 (function(){
