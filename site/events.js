@@ -24,8 +24,9 @@ var EVENTS = [
   { d: '2026-12-10', type: 'f', title: '특강 — 잘 버는 선배들의 공통점 Case Study', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7728/', cta: '12/10 특강 들어가기' },
   { d: '2026-12-11', type: 'p', short: '다음 주 슬라이도 오픈', title: '다음 주 슬라이도 오픈', meta: '오후 2시 · 챕터 3, 12/16 AI 특강, 12/17 멘탈강의' },
   { d: '2026-12-13', type: 'p', short: '챕터 2 만족도 조사 마감', title: '챕터 2 만족도 조사 마감', meta: '설문지는 12/8 강의 후 안내' },
+  { d: '2026-12-14', type: 'p', star: true, short: '2주차 숙제 제출', title: '2주차 숙제(은환매직) 제출 마감', meta: '밤 12시까지 · 카페 글 주소를 ocmd.kr에 제출', url: 'https://ocmd.kr/homework/b39aca5f-7d63-49ac-843c-5474bc965d6b?from=lecture', cta: '숙제 제출하기' },
   { d: '2026-12-15', type: 'p', title: '본강의 3 — 타깃 & 콘텐츠 전략 설계', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7687/', cta: '챕터 3 강의실 가기' },
-  { d: '2026-12-16', type: 'f', title: 'AI 특강', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7788/', cta: '12/16 AI 특강 들어가기' },
+  { d: '2026-12-16', type: 'f', short: 'AI 특강', title: 'AI 특강', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7788/', cta: '12/16 AI 특강 들어가기' },
   { d: '2026-12-17', type: 'f', title: '멘탈강의 1회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7730/', cta: '12/17 특강 들어가기' },
   { d: '2026-12-22', type: 'p', title: '본강의 4 — 시장 트렌드 & 경쟁사 분석', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7688/', cta: '챕터 4 강의실 가기' },
   { d: '2026-12-29', type: 'f', title: '12월 수강생 합동라이브', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7767/', cta: '합동라이브 들어가기' },
@@ -98,8 +99,8 @@ function weekRows(from, to, today){
     var d = kd(e.d);
     if (d >= from && d <= to) rows.push({ d: d, name: weekShortName(e), time: timeOf(e), url: e.url, btn: /마감/.test(e.title) ? '제출' : '입장', past: d < today });
     var dl = askDeadline(e);
-    if (dl && e.ask && e.ask.url && dl >= from && dl <= to && now >= askOpen(e))
-      rows.push({ d: dl, name: (e.type === 'p' ? weekShortName(e).replace(' 수업', '') : '특강') + ' 슬라이도 마감', time: '', url: e.ask.url, btn: '질문', past: dl < today });
+    if (dl && dl >= from && dl <= to && now >= askOpen(e))
+      rows.push({ d: dl, name: (e.type === 'p' ? weekShortName(e).replace(' 수업', '') : (/AI/.test(e.title) ? 'AI 특강' : /멘탈/.test(e.title) ? '멘탈강의' : '특강')) + ' 슬라이도 마감', time: '자정까지', url: e.url, btn: '질문', past: dl < today });
   });
   return rows.sort(function(a, b){ return a.d - b.d; });
 }
@@ -114,11 +115,16 @@ function renderWeekCard(el, today, nextIfDone){
     var nr = weekRows(nm, ns, today); if (nr.length){ rows = nr; label = '다음 주 일정'; }
   }
   if (!rows.length) return false;
-  el.innerHTML = '<div class="wk-l">' + label + '</div>' + rows.map(function(r){
-    var isToday = +r.d === +today;
-    return '<div class="wk-row' + (isToday ? ' today' : '') + (r.past ? ' past' : '') + '"><span class="wk-d">' + (isToday ? '오늘' : (r.d.getMonth() + 1) + '/' + r.d.getDate()) + '<small>' + W[r.d.getDay()] + '</small></span>' +
-      '<span class="wk-t">' + r.name + (r.time ? '<small>' + r.time + '</small>' : '') + '</span>' +
-      (r.past ? '<em>' + (r.btn !== '입장' ? '마감' : '완료') + '</em>' : (r.url ? '<a href="' + r.url + '" target="_blank" rel="noopener">' + r.btn + '</a>' : '<span></span>')) + '</div>';
+  /* 같은 날 일정은 날짜를 한 번만 쓰고, 그날 일정끼리 한 묶음으로 보여 줘요 */
+  var days = [];
+  rows.forEach(function(r){ var last = days[days.length - 1]; if (last && +last.d === +r.d) last.items.push(r); else days.push({ d: r.d, items: [r] }); });
+  el.innerHTML = '<div class="wk-l">' + label + '</div>' + days.map(function(g){
+    var isToday = +g.d === +today, allPast = g.items.every(function(r){ return r.past; });
+    return '<div class="wk-day' + (isToday ? ' today' : '') + (allPast ? ' past' : '') + (g.items.length > 1 ? ' multi' : '') + '"><span class="wk-d">' + (isToday ? '오늘' : (g.d.getMonth() + 1) + '/' + g.d.getDate()) + '<small>' + W[g.d.getDay()] + '</small></span><div class="wk-items">' +
+      g.items.map(function(r){
+        return '<div class="wk-row' + (r.past ? ' past' : '') + '"><span class="wk-t">' + r.name + (r.time ? '<small>' + r.time + '</small>' : '') + '</span>' +
+          (r.past ? '<em>' + (r.btn !== '입장' ? '마감' : '완료') + '</em>' : (r.url ? '<a href="' + r.url + '" target="_blank" rel="noopener">' + r.btn + '</a>' : '<span></span>')) + '</div>';
+      }).join('') + '</div></div>';
   }).join('');
   el.hidden = false;
   return true;

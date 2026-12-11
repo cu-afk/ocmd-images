@@ -165,15 +165,21 @@
   .live.light .wkc .btn.dark{margin-top:10px;padding:12px;font-size:15px}
   .wkcard{background:#fff;border:1.5px solid #3f3896;border-radius:20px;padding:16px 16px 4px;margin-bottom:20px;color:#17171a}
   .wkcard .wk-l{font-size:15px;font-weight:800;color:#3f3896;margin:0 2px 4px}
-  .wkcard .wk-row{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:10px;padding:13px 2px;border-top:1px solid #efedf5}
-  .wkcard .wk-row:nth-child(2){border-top:0}
+  .wkcard .wk-day{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:start;padding:12px 2px;border-top:1px solid #efedf5}
+  .wkcard .wk-l+.wk-day{border-top:0}
+  .wkcard .wk-day .wk-d{padding-top:6px}
   .wkcard .wk-d{font-size:15px;font-weight:800;color:#17171a;white-space:nowrap}
   .wkcard .wk-d small{font-size:12.5px;font-weight:600;color:#86868f;margin-left:3px}
-  .wkcard .wk-row.today .wk-d{color:#c2343f}
+  .wkcard .wk-day.today .wk-d{color:#c2343f}
+  .wkcard .wk-day.past .wk-d{color:#b3b2ba}
+  .wkcard .wk-day.multi .wk-items{border-left:2.5px solid #dcd9f2;padding-left:10px;margin-left:-4px}
+  .wkcard .wk-day.today.multi .wk-items{border-left-color:#f0b7bc}
+  .wkcard .wk-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;min-height:36px}
+  .wkcard .wk-row+.wk-row{margin-top:8px}
   .wkcard .wk-t{font-size:16px;font-weight:700;color:#17171a;min-width:0;line-height:1.45}
   .wkcard .wk-t small{font-size:13px;font-weight:500;color:#86868f;margin-left:6px;white-space:nowrap}
   .wkcard .wk-row a{font-size:14px;font-weight:700;color:#fff;background:#3f3896;text-decoration:none;border-radius:999px;padding:6px 14px;white-space:nowrap}
-  .wkcard .wk-row.past .wk-d,.wkcard .wk-row.past .wk-t{color:#b3b2ba}
+  .wkcard .wk-row.past .wk-t{color:#b3b2ba}
   .wkcard .wk-row.past .wk-t small{color:#c4c3ca}
   .wkcard .wk-row em{font-style:normal;font-size:13px;font-weight:700;color:#8c8c94;background:#efeef3;border-radius:999px;padding:5px 12px}
   .hwfix{background:#fff;border:2px solid var(--brand-ink);border-radius:18px;padding:18px;margin-bottom:28px}
@@ -376,6 +382,8 @@
   .panel .card{padding:2px 18px}
   .ev{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
   .ev:first-child{border-top:0}
+  .ev.same{border-top:1px dashed var(--line);padding-top:8px}
+  .ev.same .d{visibility:hidden}
   .ev .d{text-align:center;line-height:1.2}
   .ev .d b{display:block;font-size:18px}
   .ev .d small{font-size:12px;color:var(--ink-3)}
@@ -676,7 +684,9 @@
         <div class="ev"><div class="d"><b>3</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>특강</div><div class="meta">밤 9시</div></div></div>
         <div class="ev"><div class="d"><b>8</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>2회 · 수익 모델 &amp; 내 타깃 정의</div><div class="meta">온라인 · 밤 9시 · 슬라이도 마감 12/6(일)</div></div></div>
         <div class="ev"><div class="d"><b>10</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>잘 버는 선배들의 공통점 Case Study</div><div class="meta">밤 9시 · 슬라이도 마감 12/8(화)</div></div></div>
+        <div class="ev star"><div class="d"><b>14</b><small>월</small></div><div><div class="ttl"><span class="chip p">안내</span>2주차 숙제 제출 마감</div><div class="meta">밤 12시까지 · 카페 글 주소를 ocmd.kr에 제출</div></div></div>
         <div class="ev"><div class="d"><b>15</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>3회 · 타깃 &amp; 콘텐츠 전략 설계</div><div class="meta">온라인 · 밤 9시 · 슬라이도 마감 12/13(일)</div></div></div>
+        <div class="ev"><div class="d"><b>16</b><small>수</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>AI 특강 <span style="font-size:11px;font-weight:800;color:#fff;background:var(--brand-ink);border-radius:5px;padding:1px 6px;vertical-align:1px">추가</span></div><div class="meta">밤 9시 · 슬라이도 마감 12/14(월)</div></div></div>
         <div class="ev"><div class="d"><b>17</b><small>목</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>멘탈강의 1회차</div><div class="meta">밤 9시 · 슬라이도 마감 12/15(화)</div></div></div>
         <div class="ev"><div class="d"><b>22</b><small>화</small></div><div><div class="ttl"><span class="chip p">본강의</span>4회 · 시장 트렌드 &amp; 경쟁사 분석</div><div class="meta">온라인 · 밤 9시 · 슬라이도 마감 12/20(일)</div></div></div>
         <div class="ev"><div class="d"><b>29</b><small>화</small></div><div><div class="ttl"><span class="chip f">팬딩특강</span>12월 수강생 합동라이브</div><div class="meta">밤 9시 · 슬라이도 마감 12/27(일)</div></div></div>
@@ -906,6 +916,8 @@ if (window.HOMEWORK){ var sg = document.getElementById('submit-go'); if (sg) sg.
   segs.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.m); }); });
   var today = (typeof kstToday === 'function') ? kstToday() : new Date(now.getFullYear(), now.getMonth(), now.getDate());
   panels.forEach(function(p){ var m = +p.dataset.m; p.querySelectorAll('.ev').forEach(function(ev){ var d = new Date(m >= 11 ? 2026 : 2027, m - 1, +ev.querySelector('.d b').textContent); if (d < today) ev.classList.add('past'); }); });
+  /* 같은 날 일정은 날짜를 한 번만 보여 줘요 */
+  document.querySelectorAll('.panel .card').forEach(function(card){ var prev = null; card.querySelectorAll(':scope > .ev').forEach(function(ev){ var k = ev.querySelector('.d b').textContent; if (prev === k) ev.classList.add('same'); prev = k; }); });
   document.querySelectorAll('.panel .card').forEach(function(card){
     var past = card.querySelectorAll(':scope > .ev.past');
     if (!past.length) return;
