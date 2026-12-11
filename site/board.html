@@ -130,6 +130,16 @@
   .nt .tg.lec{background:var(--lav);color:var(--lav-ink)}
   .due{font-weight:700;color:var(--pink-ink)}
   .nt{scroll-margin-top:90px}
+  .slido3{display:grid;gap:10px;margin:12px 0}
+  .slido3 .sl{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+  .slido3 .sl.new{border:1.5px solid #3f3896;background:#efedf8}
+  .slido3 p{margin:0}
+  .slido3 .sl-d{font-size:13.5px;color:var(--ink-2);font-weight:600}
+  .slido3 .sl-d b{font-size:17px;color:var(--ink);margin-right:2px}
+  .slido3 .sl-new{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#3f3896;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+  .slido3 .sl-t{font-size:15.5px;font-weight:800;margin-top:2px!important}
+  .slido3 .sl-m{font-size:13px;color:var(--pink-ink);font-weight:700;margin-top:2px!important}
+  .slido3 .nbtn{margin-top:10px}
   .nt.alert{border:2px solid var(--pink-ink);background:#fff6f6;box-shadow:0 3px 14px rgba(194,52,63,.14)}
   .nt.alert .tt{color:var(--pink-ink);font-weight:800}
   .nt .tg.alert{background:var(--pink-ink);color:#fff}
@@ -539,6 +549,16 @@
 </footer>
 
 <!-- 12월 2주차 공지 (12/7) -->
+<template id="n-1211">
+  <p>다음 주 수업 세 개의 슬라이도가 열렸어요. 다음 주에는 수요일 밤 9시에 AI 특강이 새로 추가돼서, 화·수·목 사흘 연속으로 수업이 이어져요.</p>
+  <p class="ns">슬라이도 링크는 외부 유출 위험이 있어 이 게시판에 바로 공유하지 않고, 수업마다 팬딩 강의실 글 안에 넣어 두었어요. 번거로우시겠지만 양해 부탁드려요. 아래 버튼으로 강의실에 들어가면 슬라이도 링크를 바로 찾으실 수 있어요.</p>
+  <div class="slido3">
+    <div class="sl"><p class="sl-d"><b>12/15</b> 화 · 밤 9시</p><p class="sl-t">본강의 챕터 3 · 타깃 &amp; 콘텐츠 전략 설계</p><p class="sl-m">슬라이도 마감 12/13(일) 자정</p><a class="nbtn" href="https://fanding.kr/@ocmd_membership/course/1225/7687/" target="_blank" rel="noopener">📘 챕터 3 강의실에서 슬라이도 열기 ↗</a></div>
+    <div class="sl new"><p class="sl-d"><b>12/16</b> 수 · 밤 9시 <span class="sl-new">새로 추가</span></p><p class="sl-t">AI 특강</p><p class="sl-m">슬라이도 마감 12/14(월) 자정</p><a class="nbtn" href="https://fanding.kr/@ocmd_membership/course/1225/7788/" target="_blank" rel="noopener">🤖 AI 특강 강의실에서 슬라이도 열기 ↗</a></div>
+    <div class="sl"><p class="sl-d"><b>12/17</b> 목 · 밤 9시</p><p class="sl-t">멘탈강의 1회차</p><p class="sl-m">슬라이도 마감 12/15(화) 자정</p><a class="nbtn" href="https://fanding.kr/@ocmd_membership/course/1225/7730/" target="_blank" rel="noopener">💜 멘탈강의 강의실에서 슬라이도 열기 ↗</a></div>
+  </div>
+  <p>은환쌤은 엄지 척(추천)을 많이 받은 질문부터 답해 드려요. 궁금한 게 있다면 마감 전에 남겨 주시고, 다른 분 질문에도 엄지 척을 눌러 주세요.</p>
+</template>
 <template id="n-1209">
   <p>안녕하세요. 오콘목달 운영팀입니다. 앞으로의 강의 운영에 중요한 내용이라 꼭 끝까지 읽어 주세요.</p>
   <img src="/notice/1209-zoom.jpg" alt="실시간 줌 입장 시 이름 변경 필수 안내. 조/이름/닉네임 형식(예: 1조/김오늘/꾸준히)으로 바꾸지 않으면 강의실에서 내보내기 처리돼요. PC와 모바일에서 이름 바꾸는 방법." loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:4px 0 14px">
@@ -574,7 +594,7 @@
 
   <p class="nh">3. 12/10(목) 특강 슬라이도는 12/8(화) 자정에 마감돼요</p>
   <p>목요일 특강에서 은환쌤이 답할 질문을 미리 모으고 있어요. 엄지 척(추천)을 많이 받은 질문부터 답해 드리니, 궁금한 게 있다면 화요일 자정 전에 남겨 주세요.</p>
-  <a class="nbtn line" href="https://ocmd-dashboard.vercel.app/c/iyso7zn" target="_blank" rel="noopener">✍️ 질문 남기기 ↗</a>
+  <a class="nbtn line" href="https://fanding.kr/@ocmd_membership/course/1225/7728/" target="_blank" rel="noopener">✍️ 특강 강의실에서 질문 남기기 ↗</a>
 
   <p class="nh">4. 12/10(목) 밤 9시 · 팬딩 특강</p>
   <p><b>“비슷하게 시작했는데, 어디서 달라졌을까요?”</b><br>잘 버는 선배들의 사례로 이 질문의 답을 함께 찾아보는 Case Study 특강이에요.</p>

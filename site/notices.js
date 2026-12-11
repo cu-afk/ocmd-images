@@ -3,6 +3,7 @@
    alert: true 는 꼭 확인해야 하는 공지(빨간 테두리로 강조, 맨 위 고정). */
 var NOTICES = [
   /* until: 마감일. 마감일 다음 날이 되면 자동으로 '지난 공지'로 옮겨져요. 마감일이 없으면 status로 정해요. */
+  { date: '2026-12-11', until: '2026-12-17', tag: '안내', must: true, status: 'open', title: '다음 주 슬라이도 3개 · 12/15 챕터 3, 12/16 AI 특강(추가), 12/17 멘탈강의', body: 'n-1211' },
   { date: '2026-12-09', tag: '필수 확인', must: true, alert: true, status: 'open', title: '⚠️ 줌 입장 이름 변경 필수 안내 · 조 / 이름 / 닉네임', body: 'n-1209' },
   { date: '2026-12-07', until: '2026-12-13', tag: '안내', must: true, status: 'open', title: '12월 2주차 공지 · 숙제 제출, 챕터 2, 특강 슬라이도, 만족도 조사', body: 'n-1207' },
   { date: '2026-12-04', until: '2026-12-07', tag: '숙제', must: true, status: 'open', title: '1주차 숙제 · 은환매직 1편 올리고 제출하는 방법', body: 'n-1204' },

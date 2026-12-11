@@ -20,32 +20,33 @@ var EVENTS = [
   { d: '2026-12-01', type: 'p', star: true, title: '본강의 1 — 수익화 목표 설정 & 오리지널 코드 진단', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7685/', cta: '챕터 1 강의실 가기' },
   { d: '2026-12-03', type: 'f', title: '특강', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7715/', cta: '12/3 특강 들어가기' },
   { d: '2026-12-07', type: 'p', star: true, short: '1주차 숙제 제출', title: '1주차 숙제(은환매직) 제출 마감', meta: '밤 12시까지 · 카페 글 주소로 제출', url: 'https://tally.so/r/7X2b9P', cta: '은환매직 제출하기' },
-  { d: '2026-12-08', type: 'p', title: '본강의 2 — 수익 모델 & 내 타깃 정의', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7686/', cta: '챕터 2 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/4c35txe' } },
-  { d: '2026-12-10', type: 'f', title: '특강 — 잘 버는 선배들의 공통점 Case Study', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7728/', cta: '12/10 특강 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/iyso7zn' } },
-  { d: '2026-12-11', type: 'p', short: '다음 주 슬라이도 오픈', title: '다음 주 슬라이도 오픈', meta: '오후 2시 · 챕터 3, 12/17 특강' },
+  { d: '2026-12-08', type: 'p', title: '본강의 2 — 수익 모델 & 내 타깃 정의', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7686/', cta: '챕터 2 강의실 가기' },
+  { d: '2026-12-10', type: 'f', title: '특강 — 잘 버는 선배들의 공통점 Case Study', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7728/', cta: '12/10 특강 들어가기' },
+  { d: '2026-12-11', type: 'p', short: '다음 주 슬라이도 오픈', title: '다음 주 슬라이도 오픈', meta: '오후 2시 · 챕터 3, 12/16 AI 특강, 12/17 멘탈강의' },
   { d: '2026-12-13', type: 'p', short: '챕터 2 만족도 조사 마감', title: '챕터 2 만족도 조사 마감', meta: '설문지는 12/8 강의 후 안내' },
-  { d: '2026-12-15', type: 'p', title: '본강의 3 — 타깃 & 콘텐츠 전략 설계', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7687/', cta: '챕터 3 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/0ekeluu' } },
-  { d: '2026-12-17', type: 'f', title: '멘탈강의 1회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7730/', cta: '12/17 특강 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/tjcq3i5' } },
-  { d: '2026-12-22', type: 'p', title: '본강의 4 — 시장 트렌드 & 경쟁사 분석', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7688/', cta: '챕터 4 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/bn8np6y' } },
-  { d: '2026-12-29', type: 'f', title: '12월 수강생 합동라이브', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7767/', cta: '합동라이브 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/zaz3ftj' } },
-  { d: '2027-01-05', type: 'p', title: '본강의 5 — 전환 구조 설계 (지갑 여는 구조)', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7689/', cta: '챕터 5 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/hsp4q1u' } },
-  { d: '2027-01-07', type: 'f', title: '특강', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7731/', cta: '1/7 특강 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/c3f9upl' } },
-  { d: '2027-01-12', type: 'p', title: '본강의 6 — 고객 경험 설계', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7690/', cta: '챕터 6 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/gl73lvz' } },
-  { d: '2027-01-14', type: 'f', title: '멘탈강의 2회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7732/', cta: '1/14 특강 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/j6ucp7e' } },
-  { d: '2027-01-19', type: 'p', title: '본강의 7 — AI 활용, 콘텐츠 피드백', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7691/', cta: '챕터 7 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/qq7pj02' } },
-  { d: '2027-01-21', type: 'f', title: '특강', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7733/', cta: '1/21 특강 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/dayemvc' } },
-  { d: '2027-01-26', type: 'p', star: true, title: '본강의 8 — 브랜딩, Q&A', meta: '온라인 · 밤 9시 · 마지막 본강의', url: 'https://fanding.kr/@ocmd_membership/course/1225/7692/', cta: '챕터 8 강의실 가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/xzdgysf' } },
-  { d: '2027-01-28', type: 'f', title: '1월 수강생 합동라이브', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7768/', cta: '합동라이브 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/ufxzexp' } },
-  { d: '2027-02-04', type: 'f', title: '3기 Wrap Up 1회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7734/', cta: 'Wrap Up 1회차 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/yn12j79' } },
-  { d: '2027-02-11', type: 'f', title: '3기 Wrap Up 2회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7735/', cta: 'Wrap Up 2회차 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/vule1qm' } },
-  { d: '2027-02-18', type: 'f', title: '3기 Wrap Up 3회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7736/', cta: 'Wrap Up 3회차 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/1nf7qsb' } },
-  { d: '2027-02-25', type: 'f', title: '2월 수강생 합동라이브', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7769/', cta: '합동라이브 들어가기', ask: { url: 'https://ocmd-dashboard.vercel.app/c/5377o2s' } },
+  { d: '2026-12-15', type: 'p', title: '본강의 3 — 타깃 & 콘텐츠 전략 설계', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7687/', cta: '챕터 3 강의실 가기' },
+  { d: '2026-12-16', type: 'f', title: 'AI 특강', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7788/', cta: '12/16 AI 특강 들어가기' },
+  { d: '2026-12-17', type: 'f', title: '멘탈강의 1회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7730/', cta: '12/17 특강 들어가기' },
+  { d: '2026-12-22', type: 'p', title: '본강의 4 — 시장 트렌드 & 경쟁사 분석', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7688/', cta: '챕터 4 강의실 가기' },
+  { d: '2026-12-29', type: 'f', title: '12월 수강생 합동라이브', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7767/', cta: '합동라이브 들어가기' },
+  { d: '2027-01-05', type: 'p', title: '본강의 5 — 전환 구조 설계 (지갑 여는 구조)', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7689/', cta: '챕터 5 강의실 가기' },
+  { d: '2027-01-07', type: 'f', title: '특강', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7731/', cta: '1/7 특강 들어가기' },
+  { d: '2027-01-12', type: 'p', title: '본강의 6 — 고객 경험 설계', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7690/', cta: '챕터 6 강의실 가기' },
+  { d: '2027-01-14', type: 'f', title: '멘탈강의 2회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7732/', cta: '1/14 특강 들어가기' },
+  { d: '2027-01-19', type: 'p', title: '본강의 7 — AI 활용, 콘텐츠 피드백', meta: '온라인 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7691/', cta: '챕터 7 강의실 가기' },
+  { d: '2027-01-21', type: 'f', title: '특강', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7733/', cta: '1/21 특강 들어가기' },
+  { d: '2027-01-26', type: 'p', star: true, title: '본강의 8 — 브랜딩, Q&A', meta: '온라인 · 밤 9시 · 마지막 본강의', url: 'https://fanding.kr/@ocmd_membership/course/1225/7692/', cta: '챕터 8 강의실 가기' },
+  { d: '2027-01-28', type: 'f', title: '1월 수강생 합동라이브', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7768/', cta: '합동라이브 들어가기' },
+  { d: '2027-02-04', type: 'f', title: '3기 Wrap Up 1회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7734/', cta: 'Wrap Up 1회차 들어가기' },
+  { d: '2027-02-11', type: 'f', title: '3기 Wrap Up 2회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7735/', cta: 'Wrap Up 2회차 들어가기' },
+  { d: '2027-02-18', type: 'f', title: '3기 Wrap Up 3회차', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7736/', cta: 'Wrap Up 3회차 들어가기' },
+  { d: '2027-02-25', type: 'f', title: '2월 수강생 합동라이브', meta: '팬딩 · 밤 9시', url: 'https://fanding.kr/@ocmd_membership/course/1225/7769/', cta: '합동라이브 들어가기' },
   { d: '2027-02-27', type: 'p', star: true, title: '100일 종강 기념 오프라인 모임', meta: '장소와 시간은 추후 안내' }
 ];
 
 /* 슬라이도(질문함) 마감: 수업 이틀 전 밤 12시 (본강의 화 → 일요일, 팬딩 특강 목 → 화요일).
    다른 날로 바꾸려면 그 일정에 ask: { until: 'YYYY-MM-DD' }, 슬라이도가 없으면 noAsk: true 를 넣어요.
-   슬라이도 링크는 ask: { url: '...' } 로 넣으면 '질문 남기기' 버튼이 생겨요. 링크가 없으면 마감일만 보여요. */
+   슬라이도 링크는 외부 유출 위험이 있어 이 페이지에 직접 넣지 않아요. 수업 url(강의실)이 있으면 '강의실에서 질문 남기기' 버튼이 생겨요. */
 function askDeadline(e){
   if (e.noAsk || !(e.type === 'p' || e.type === 'f') || !/밤 9시/.test(e.meta || '')) return null;
   var src = (e.ask && e.ask.until) || e.d, p = src.split('-');
@@ -71,7 +72,7 @@ function askLine(e, today){
     return '<div class="askl soon"><span>슬라이도 오픈 ' + od + ' ' + (h < 12 ? '오전 ' : '오후 ') + ((h + 11) % 12 + 1) + '시</span></div>';
   }
   var label = +today === +d ? '오늘 자정 슬라이도 마감' : '슬라이도 마감 ' + md(d) + ' 자정';
-  return '<div class="askl"><span>' + label + '</span>' + (e.ask && e.ask.url ? '<a href="' + e.ask.url + '" target="_blank" rel="noopener">질문 남기기 ↗</a>' : '') + '</div>';
+  return '<div class="askl"><span>' + label + '</span>' + (e.url ? '<a href="' + e.url + '" target="_blank" rel="noopener">강의실에서 질문 남기기 ↗</a>' : '') + '</div>';
 }
 
 /* 오늘 날짜를 한국 시간 기준으로 (해외에서 열어도 일정·마감이 한국 날짜에 맞게) */
