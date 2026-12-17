@@ -3,6 +3,7 @@
    alert: true 는 꼭 확인해야 하는 공지(빨간 테두리로 강조, 맨 위 고정). */
 var NOTICES = [
   /* until: 마감일. 마감일 다음 날이 되면 자동으로 '지난 공지'로 옮겨져요. 마감일이 없으면 status로 정해요. */
+  { date: '2026-12-17', until: '2026-12-24', tag: '다시보기', must: true, status: 'open', title: '학습 자료 & 합동라이브 다시보기 · 이유식 라방 앨리노트, 합동라이브 3편', body: 'n-1217' },
   { date: '2026-12-14', until: '2026-12-20', tag: '안내', must: true, status: 'open', title: '12월 3주차 공지 · 챕터 3, AI 특강, 팬딩 특강, 슬라이도 마감, 만족도 조사', body: 'n-1214' },
   { date: '2026-12-14', tag: '안내', must: true, status: 'open', title: 'GPT 봇 사용 중지 안내 · 루틴봇은 OCMD.KR AI 마켓에서', body: 'n-bot' },
   /* 12/11 슬라이도 공지는 12월 3주차 공지로 합쳐서 지난 공지로 옮겼어요 */
